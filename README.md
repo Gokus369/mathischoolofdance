@@ -76,6 +76,26 @@ To reset a forgotten admin password, set `admin.password` in `.env` and run `php
 Point a virtual host's `DocumentRoot` at the `public/` folder, enable `mod_rewrite`, and set `app.baseURL` to that host's address.
 Only `public/` should ever be reachable from the web.
 
+On this PC, Apache's default site on port 80 is set up this way in `C:\xampp\apache\conf\extra\httpd-vhosts.conf`, so the site opens at `http://localhost` and at `http://<this PC's IP>` from other devices on the network.
+When you change Apache settings, restart Apache from the XAMPP Control Panel.
+
+Links follow the address a visitor used, so no `app.baseURL` change is needed for:
+- `localhost` and private network addresses (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`)
+- temporary tunnel addresses (`*.trycloudflare.com`, `*.lhr.life`, `*.serveousercontent.com`)
+
+Any other address falls back to `app.baseURL`.
+This logic is in the constructor of `app/Config/App.php`.
+
+### Sharing a public link from this PC
+
+Run a tunnel to Apache, for example:
+
+```
+ssh -R 80:localhost:80 serveo.net
+```
+
+The tunnel prints a public `https://` address to send. That address works only while the PC, Apache, MySQL and the tunnel are all running, and it changes each time the tunnel is restarted.
+
 ## Going live later
 
 - Set `CI_ENVIRONMENT = production`, use HTTPS, and set `app.baseURL` to the real domain.

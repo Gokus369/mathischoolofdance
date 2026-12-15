@@ -200,4 +200,23 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Build links from the address the visitor actually used, so the site
+        // works however it is reached:
+        // - tunnels (random https://<words>.trycloudflare.com / .lhr.life
+        //   addresses that change on every restart)
+        // - this PC (localhost) or another device on the home network
+        //   (http://192.168.x.x), served by XAMPP's Apache.
+        // Any other Host header falls back to baseURL from .env.
+        $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+        if (preg_match('/^([a-z0-9-]+\.trycloudflare\.com|[a-z0-9-]+(\.app)?\.lhr\.life|[a-z0-9-]+\.serveousercontent\.com)$/', $host) === 1) {
+            $this->baseURL = 'https://' . $host . '/';
+        } elseif (preg_match('/^(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d{1,5})?$/', $host) === 1) {
+            $this->baseURL = 'http://' . $host . '/';
+        }
+    }
 }
