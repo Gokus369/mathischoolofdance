@@ -79,56 +79,23 @@
   .stage .eyebrow{display:flex;align-items:center;gap:14px;font-size:.7rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
   .stage .eyebrow::before{content:"";width:calc(38px * var(--o,1));height:1px;background:var(--gold)}
 
-  /* the silk stage curtains */
+  /* opening title over the first frames */
   .dim{position:absolute;inset:0;background:#0c0504;pointer-events:none}
-  .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:5;overflow:hidden;will-change:transform;
-    background:
-      linear-gradient(180deg, rgba(10,2,3,.55) 0%, transparent 22%, transparent 70%, rgba(10,2,3,.55) 100%),
-      radial-gradient(circle, rgba(233,207,145,.55) 1.2px, transparent 1.8px) 0 0/58px 74px,
-      radial-gradient(circle, rgba(233,207,145,.35) 1px, transparent 1.6px) 29px 37px/58px 74px,
-      repeating-linear-gradient(90deg, #3c0710 0px, #5e0d1b 12px, #8d1b2e 26px, #a8283c 32px, #7a1426 42px, #4a0a14 58px)}
-  .curtain.l{left:0;transform-origin:0 50%;box-shadow:24px 0 50px rgba(0,0,0,.55)}
-  .curtain.r{right:0;transform-origin:100% 50%;box-shadow:-24px 0 50px rgba(0,0,0,.55)}
-  /* woven zari border along the hem */
-  .curtain::before{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(54px,8vh,86px);z-index:1;
-    background:
-      linear-gradient(#e9cf91,#e9cf91) 0 6px/100% 1px no-repeat,
-      linear-gradient(#e9cf91,#e9cf91) 0 calc(100% - 6px)/100% 1px no-repeat,
-      repeating-linear-gradient(45deg, rgba(212,165,74,.85) 0 2px, transparent 2px 13px),
-      repeating-linear-gradient(-45deg, rgba(212,165,74,.85) 0 2px, transparent 2px 13px),
-      linear-gradient(180deg,#b8862e,#7d5718 45%,#c99a45);
-    box-shadow:0 -8px 22px rgba(0,0,0,.45)}
-  /* gold trim on the meeting edge */
-  .curtain::after{content:"";position:absolute;top:0;bottom:0;width:7px;z-index:1;
-    background:linear-gradient(90deg,#7d5718,#f1d99c 45%,#b8862e 60%,#6e4c14)}
-  .curtain.l::after{right:0}
-  .curtain.r::after{left:0}
-  .ctitle{position:absolute;top:0;bottom:0;width:100vw;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 6vw;will-change:opacity}
-  .curtain.l .ctitle{left:0}
-  .curtain.r .ctitle{right:0}
-  .ctitle svg{width:clamp(90px,10vw,140px);height:auto;margin-bottom:18px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-  .ctitle .eyebrow{justify-content:center;color:var(--gold-soft) !important;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-  .ctitle .eyebrow::after{content:"";width:38px;height:1px;background:var(--gold)}
-  .ctitle .big{font-family:var(--serif);font-weight:500;font-size:clamp(4.4rem,13vw,13rem);line-height:.86;letter-spacing:.02em;
+  .shade{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+    background:linear-gradient(90deg, rgba(12,5,4,.82) 0%, rgba(12,5,4,.35) 28%, transparent 40%, transparent 60%, rgba(12,5,4,.35) 72%, rgba(12,5,4,.82) 100%)}
+  .hero-title{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 6vw;will-change:opacity,transform}
+  .hero-title svg{width:clamp(90px,10vw,140px);height:auto;margin-bottom:18px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  .hero-title .eyebrow{justify-content:center;color:var(--gold-soft) !important;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .hero-title .eyebrow::after{content:"";width:38px;height:1px;background:var(--gold)}
+  .hero-title .big{font-family:var(--serif);font-weight:500;font-size:clamp(4.4rem,13vw,13rem);line-height:.86;letter-spacing:.02em;
     background:linear-gradient(180deg,#fbe9b7 10%,#e2b85c 55%,#a87a2a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
-  .ctitle .mid{margin-top:14px;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.4rem);color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.8)}
-  .ctitle .mid em{color:var(--gold-soft)}
-  .ctitle .hint{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,239,225,.75)}
-  .ctitle .hint i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
-  /* pelmet across the top */
-  .valance{position:absolute;left:-2%;right:-2%;top:0;height:clamp(78px,12vh,124px);z-index:6;will-change:transform;pointer-events:none;
-    background:
-      radial-gradient(circle, rgba(233,207,145,.5) 1.2px, transparent 1.8px) 0 0/40px 40px,
-      repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 1px, transparent 1px 40px),
-      linear-gradient(180deg,#2e050c,#6b1020 55%,#4a0a14);
-    -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 18px) no-repeat, radial-gradient(circle at 50% 0,#000 19px,transparent 20px) bottom/40px 20px repeat-x;
-    mask:linear-gradient(#000,#000) top/100% calc(100% - 18px) no-repeat, radial-gradient(circle at 50% 0,#000 19px,transparent 20px) bottom/40px 20px repeat-x;
-    filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-  .valance::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:6px;background:linear-gradient(180deg,#f1d99c,#a87a2a)}
-  .spot{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse 45% 60% at 50% 45%, rgba(255,214,140,.16), transparent 70%);mix-blend-mode:screen}
+  .hero-title .mid{margin-top:14px;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.4rem);color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  .hero-title .mid em{color:var(--gold-soft)}
+  .hero-title .hint{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,239,225,.75)}
+  .hero-title .hint i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
 
-  /* outro text, on the curtains as they draw back in */
+  /* closing text over the namaskaram */
   .side{position:absolute;z-index:7;pointer-events:none;top:50%;transform:translateY(-50%);width:21vw}
   .side.on{pointer-events:auto}
   .side .mv{will-change:transform,opacity}
@@ -179,7 +146,8 @@
   @media (max-width:820px){
     #sequence{height:620vh}
     .side{transform:none;left:20px !important;right:20px !important;width:auto;text-align:center !important}
-    .side.l{top:calc(clamp(78px,12vh,124px) + 10px)}
+    .side.l{top:92px}
+    .shade{background:linear-gradient(180deg, rgba(12,5,4,.85) 0%, rgba(12,5,4,.3) 30%, transparent 42%, transparent 62%, rgba(12,5,4,.4) 74%, rgba(12,5,4,.9) 100%)}
     .side.r{top:auto;bottom:96px}
     .side .eyebrow{justify-content:center;flex-direction:row !important;margin-bottom:8px;font-size:.6rem}
     .side .big{font-size:clamp(3rem,16vw,4.4rem)}
@@ -187,11 +155,11 @@
     .side p{font-size:.84rem;padding:0 10px}
     .side.r .btns,.side .btns{justify-content:center;margin-top:12px}
     .side .btns .btn{padding:11px 18px;font-size:.64rem}
-    .ctitle{padding:0 22px}
-    .ctitle .big{font-size:clamp(4rem,24vw,6.4rem)}
-    .ctitle .mid{font-size:1.35rem}
-    .ctitle .eyebrow{font-size:.58rem;letter-spacing:.32em}
-    .ctitle .eyebrow::before,.ctitle .eyebrow::after{width:22px}
+    .hero-title{padding:0 22px}
+    .hero-title .big{font-size:clamp(4rem,24vw,6.4rem)}
+    .hero-title .mid{font-size:1.35rem}
+    .hero-title .eyebrow{font-size:.58rem;letter-spacing:.32em}
+    .hero-title .eyebrow::before,.hero-title .eyebrow::after{width:22px}
     .vignette{background:linear-gradient(to bottom, rgba(18,8,6,.55) 0%, transparent 22%, transparent 45%, rgba(18,8,6,.92) 100%)}
     .chapter{left:22px !important;right:22px !important;top:auto !important;bottom:12vh !important;text-align:left !important;max-width:none}
     .chapter .eyebrow{flex-direction:row !important}
@@ -398,34 +366,22 @@
       <div class="dim" id="dim"></div>
       <div class="grain"></div>
     </div>
-    <div class="spot" id="spot"></div>
-    <div class="curtain l" id="curL">
-      <div class="ctitle"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mathi School of Dance: the art of Bharatanatyam</h1>
-        <svg viewBox="0 0 140 40" fill="none" stroke="#e9cf91" stroke-width="1.2"><path d="M0 20h46M94 20h46"/><path d="M70 4l16 16-16 16-16-16z"/><path d="M70 12l8 8-8 8-8-8z" fill="#d4a54a"/><circle cx="50" cy="20" r="2.5" fill="#e9cf91"/><circle cx="90" cy="20" r="2.5" fill="#e9cf91"/></svg>
-        <div class="eyebrow">School of Dance · UK</div>
-        <div class="big">Mathi</div>
-        <div class="mid">The art of <em>Bharatanatyam</em></div>
-        <div class="hint"><span>Scroll to raise the curtain</span><i></i></div>
-      </div>
+    <div class="shade" id="shade"></div>
+    <div class="hero-title" id="heroTitle">
+      <svg viewBox="0 0 140 40" fill="none" stroke="#e9cf91" stroke-width="1.2"><path d="M0 20h46M94 20h46"/><path d="M70 4l16 16-16 16-16-16z"/><path d="M70 12l8 8-8 8-8-8z" fill="#d4a54a"/><circle cx="50" cy="20" r="2.5" fill="#e9cf91"/><circle cx="90" cy="20" r="2.5" fill="#e9cf91"/></svg>
+      <div class="eyebrow">School of Dance · UK</div>
+      <h1 class="big">Mathi</h1>
+      <div class="mid">The art of <em>Bharatanatyam</em></div>
+      <div class="hint"><span>Scroll to begin</span><i></i></div>
     </div>
-    <div class="curtain r" id="curR" aria-hidden="true">
-      <div class="ctitle">
-        <svg viewBox="0 0 140 40" fill="none" stroke="#e9cf91" stroke-width="1.2"><path d="M0 20h46M94 20h46"/><path d="M70 4l16 16-16 16-16-16z"/><path d="M70 12l8 8-8 8-8-8z" fill="#d4a54a"/><circle cx="50" cy="20" r="2.5" fill="#e9cf91"/><circle cx="90" cy="20" r="2.5" fill="#e9cf91"/></svg>
-        <div class="eyebrow">School of Dance · UK</div>
-        <div class="big">Mathi</div>
-        <div class="mid">The art of <em>Bharatanatyam</em></div>
-        <div class="hint"><span>Scroll to raise the curtain</span><i></i></div>
-      </div>
-    </div>
-    <div class="valance" id="valance"></div>
 
-    <div class="chapter c-2" data-start="0.20" data-end="0.345" data-dir="-1">
+    <div class="chapter c-2" data-start="0.12" data-end="0.33" data-dir="-1">
       <span class="roman">I</span>
       <div class="eyebrow">Salangai</div>
       <h2>Every journey begins <em>with a single step</em></h2>
       <p>Bells at the ankle, alta on the feet. The first beat of the foot on stone is a prayer to the earth that carries us.</p>
     </div>
-    <div class="chapter c-3" data-start="0.36" data-end="0.505" data-dir="1">
+    <div class="chapter c-3" data-start="0.35" data-end="0.505" data-dir="1">
       <span class="roman">II</span>
       <div class="eyebrow">Aaharya</div>
       <h2>Woven in silk, <em>bound by tradition</em></h2>
@@ -444,7 +400,7 @@
       <p>Araimandi, adavus and the lines of the body traced against the temple pillars. Discipline lets the dancer move freely.</p>
     </div>
 
-    <!-- outro: the arch closes on the namaskaram -->
+    <!-- outro: welcome over the namaskaram -->
     <div class="side l outro"><div class="mv">
       <div class="eyebrow">V · Namaskaram</div>
       <h2 class="mid">Welcome to</h2>
@@ -459,8 +415,8 @@
     </div></div>
 
         <div class="rail" id="rail">
-      <button data-go="0"><span>Curtain</span><i></i></button>
-      <button data-go="0.27"><span>Salangai</span><i></i></button>
+      <button data-go="0"><span>Begin</span><i></i></button>
+      <button data-go="0.22"><span>Salangai</span><i></i></button>
       <button data-go="0.43"><span>Aaharya</span><i></i></button>
       <button data-go="0.59"><span>Abhinaya</span><i></i></button>
       <button data-go="0.755"><span>Nritta</span><i></i></button>
@@ -685,11 +641,9 @@ document.querySelectorAll('[data-wa]').forEach(a => {
   const canvas = document.getElementById('frames');
   const ctx = canvas.getContext('2d');
   const seq = document.getElementById('sequence');
-  const curL = document.getElementById('curL'), curR = document.getElementById('curR');
-  const titles = [...document.querySelectorAll('.ctitle')];
-  const valance = document.getElementById('valance');
-  const dim = document.getElementById('dim'), spot = document.getElementById('spot');
-  const outro = [...document.querySelectorAll('.side.outro')];
+  const heroTitle = document.getElementById('heroTitle');
+  const dim = document.getElementById('dim'), shade = document.getElementById('shade');
+  const outro_els = [...document.querySelectorAll('.side.outro')];
   const chapters = [...document.querySelectorAll('.chapter')];
   const rail = document.getElementById('rail');
   const railBtns = [...rail.querySelectorAll('button')];
@@ -790,9 +744,9 @@ document.querySelectorAll('[data-wa]').forEach(a => {
   /* ---------- Timeline ---------- */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const OPEN_END = 0.16, CLOSE_START = 0.85, CLOSE_END = 0.965;
+  const INTRO_END = 0.09, OUTRO_START = 0.86, OUTRO_END = 0.95;
   // scroll position -> video frame, so each chapter lands on the right shot
-  const KEYS = [[0, 0], [0.17, 25], [0.345, 70], [0.505, 125], [0.665, 195], [0.85, 292], [1, 359]];
+  const KEYS = [[0, 0], [0.12, 22], [0.33, 68], [0.505, 125], [0.665, 195], [0.85, 292], [1, 359]];
   function frameAt(p) {
     for (let k = 1; k < KEYS.length; k++) {
       if (p <= KEYS[k][0]) {
@@ -817,24 +771,16 @@ document.querySelectorAll('[data-wa]').forEach(a => {
   }
 
   function render(p) {
-    const open = ease(clamp(p / OPEN_END));
-    const close = ease(clamp((p - CLOSE_START) / (CLOSE_END - CLOSE_START)));
-    const m = open * (1 - close);                      // 0 = curtains closed, 1 = full stage
+    const intro = ease(clamp(p / INTRO_END));          // 0 = title showing, 1 = title gone
+    const outro = ease(clamp((p - OUTRO_START) / (OUTRO_END - OUTRO_START)));
+    const m = intro * (1 - outro);
 
-    // curtains: fraction of the screen each one covers
-    const endCover = A.mobile ? 0.11 : 0.30;
-    const cover = 0.51 * (1 - open) + endCover * close;
-    const shift = (0.51 - cover) * W;
-    const gather = 1 - 0.22 * (1 - cover / 0.51);    // fabric bunches up as it's drawn back
-    curL.style.transform = `translateX(${-shift}px) scaleX(${gather})`;
-    curR.style.transform = `translateX(${shift}px) scaleX(${gather})`;
-    const titleO = clamp(1 - open * 2.2);
-    titles.forEach(t => { t.style.opacity = titleO; t.style.transform = `scale(${1 + open * 0.08})`; });
-    valance.style.transform = `translateY(${-110 * m}%)`;
-    dim.style.opacity = 0.55 * (1 - open) + 0.12 * close;
-    spot.style.opacity = 1 - m;
-
-    sideAnim(outro, ease(clamp((close - 0.35) / 0.65)), true);
+    heroTitle.style.opacity = 1 - intro;
+    heroTitle.style.transform = `translateY(${-intro * 60}px) scale(${1 + intro * 0.06})`;
+    heroTitle.style.filter = intro > 0 ? `blur(${intro * 6}px)` : 'none';
+    dim.style.opacity = 0.42 * (1 - intro);
+    shade.style.opacity = outro;
+    sideAnim(outro_els, outro, true);
 
     // chapters
     chapters.forEach(el => {
@@ -855,7 +801,7 @@ document.querySelectorAll('[data-wa]').forEach(a => {
     railBtns.forEach((btn, k) => { if (p >= +btn.dataset.go - 0.08) act = k; });
     railBtns.forEach((btn, k) => btn.classList.toggle('active', k === act));
 
-    return { frame: frameAt(p), zoom: 1 + 0.06 * (1 - m) };
+    return { frame: frameAt(p), zoom: 1 + 0.03 * (1 - intro) };
   }
 
   /* ---------- Loop ---------- */
