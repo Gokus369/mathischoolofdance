@@ -1,0 +1,13 @@
+{
+  "name": "mathi-school-of-dance",
+  "private": true,
+  "description": "Builds the public site's stylesheet with Tailwind CSS.",
+  "scripts": {
+    "build:css": "tailwindcss -i resources/css/site.css -o public/assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i resources/css/site.css -o public/assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

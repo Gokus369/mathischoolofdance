@@ -27,3 +27,6 @@ Dancer_4K mobile/
 Thumbs.db
 .vscode/
 .idea/
+
+# Node (Tailwind build tooling)
+node_modules/

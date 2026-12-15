@@ -1,5 +1,9 @@
+@import "tailwindcss" source(none);
+@source "../../app/Views/site";
+@source "../../public/assets/js/site.js";
+
 /* Mathi School of Dance: Tailwind theme + components.
-   Loaded by the Tailwind browser build (see app/Views/site/layout.php).
+   Source for public/assets/css/site.css: run `npm run build:css` after editing this file or the views.
    Page layout, spacing and type live as utility classes in the views; this file keeps
    the design tokens and the parts utilities can't express well: script-driven states,
    pseudo-element ornaments, keyframes and the cinematic scroll stage. */
@@ -42,7 +46,6 @@
 }
 
 @layer base {
-  :root { --tw-cloak: 1 }          /* page is hidden until these styles are built (see layout.php) */
   html { scroll-behavior: smooth }
   body { @apply bg-ink font-sans font-light text-cream antialiased; line-height: 1.7; overflow-x: hidden }
   ::selection { @apply bg-gold text-ink }

@@ -57,12 +57,8 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<!-- Tailwind CSS (browser build). The page stays hidden until it has built the styles, with a 3s safety net. -->
-<style>body{opacity:var(--tw-cloak,0);animation:tw-uncloak 0s 3s forwards}@keyframes tw-uncloak{to{opacity:1}}</style>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<style type="text/tailwindcss">
-<?= file_get_contents(FCPATH . 'assets/css/site.tw.css') ?>
-</style>
+<!-- Built with Tailwind CSS from resources/css/site.css (npm run build:css) -->
+<link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/site.css') ?>">
 <?php foreach ($jsonld as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach ?>

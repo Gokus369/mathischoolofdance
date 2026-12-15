@@ -102,6 +102,17 @@ The tunnel prints a public `https://` address to send. That address works only w
 - Back up the database and `public/uploads/`, which holds the posters and gallery photos.
 - This is a PHP and MySQL application, so it can't be hosted on GitHub Pages. It needs PHP hosting.
 
+## Styles (Tailwind CSS)
+
+The public pages use Tailwind CSS v4, compiled ahead of time, so the server only needs PHP.
+After changing `resources/css/site.css` or any class in `app/Views/site/`, rebuild and commit the output:
+
+```
+npm install          # first time only
+npm run build:css    # writes public/assets/css/site.css
+npm run watch:css    # rebuilds on every save while you work
+```
+
 ## Project layout
 
 ```
@@ -110,7 +121,8 @@ app/Controllers/Admin/  admin screens
 app/Models/             programs, gallery, enquiries, settings, users
 app/Views/site/         public templates      app/Views/admin/  admin templates
 app/Helpers/site_helper.php   settings, WhatsApp links, formatting helpers
-public/assets/          site.tw.css (Tailwind theme + components) / site.js (scroll film), admin.css / admin.js
+resources/css/site.css  Tailwind source: theme + components (builds public/assets/css/site.css)
+public/assets/          site.css (built, committed) / site.js (scroll film), admin.css / admin.js
 public/frames/          the 360-frame dance film (desktop and mobile sets)
 public/uploads/         admin uploads (not in git)
 ```
