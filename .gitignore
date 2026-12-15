@@ -3,9 +3,27 @@ Dancer_4K/
 Dancer_4K mobile/
 *.mp4
 
-# Next.js
-node_modules/
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
+# CodeIgniter
+.env
+/vendor/
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/public/uploads/*
+!/public/uploads/.gitkeep
+/phpunit*.xml
+!/phpunit.dist.xml
+/build/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

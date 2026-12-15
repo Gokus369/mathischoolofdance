@@ -1,33 +1,98 @@
-# mathischoolofdance
+# Mathi School of Dance
 
-Website for **Mathi School of Dance** (Nandini's Art Space, UK): Bharatanatyam, Mohiniyattam, Semi-classical and Bollywood.
+Website and admin panel for Mathi School of Dance (Nandini's Art Space), UK.
+Built with CodeIgniter 4 (PHP 8.2+) and MySQL/MariaDB. It runs locally on XAMPP.
 
-Built with **Next.js** (App Router, static export) and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+- **Public site:** the scroll-driven dance film intro, classes, upcoming and previous programs, gallery, and an enquiry form with WhatsApp links.
+- **Admin (`/admin`):** dashboard, programs (with posters), gallery (multi-upload, drag to reorder), enquiries inbox and site settings.
 
-Live: https://gokus369.github.io/mathischoolofdance/
+## Requirements
 
-## Run locally
+- XAMPP with PHP 8.2 or newer and MariaDB/MySQL. The PHP extensions `intl`, `mbstring`, `gd`, `mysqli` and `fileinfo` must be enabled; they are in XAMPP by default.
+- Composer.
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in ./out
+## First-time setup
+
+1. **Install dependencies.**
+   ```bash
+   composer install
+   ```
+2. **Create the database.** Start MySQL from the XAMPP control panel, then run:
+   ```sql
+   CREATE DATABASE mathi_dance CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'mathi'@'localhost' IDENTIFIED BY 'choose-a-password';
+   GRANT ALL PRIVILEGES ON mathi_dance.* TO 'mathi'@'localhost';
+   ```
+3. **Configure the app.** Copy `env` to `.env` and set these values. Quote any value that contains spaces.
+   ```ini
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
+
+   database.default.hostname = localhost
+   database.default.database = mathi_dance
+   database.default.username = mathi
+   database.default.password = 'choose-a-password'
+   database.default.DBDriver = MySQLi
+   database.default.charset = utf8mb4
+   database.default.DBCollat = utf8mb4_unicode_ci
+
+   # the first admin login (used by the seeder)
+   admin.email = 'you@example.com'
+   admin.name = 'Your Name'
+   admin.password = 'at-least-10-characters'
+   ```
+   Then generate an encryption key:
+   ```bash
+   php spark key:generate
+   ```
+4. **Create the tables and seed the starting data.**
+   ```bash
+   php spark migrate
+   php spark db:seed DatabaseSeeder
+   ```
+   The seeder creates the admin login from `.env`, the default site settings, and 8 starter gallery photos taken from the dance film.
+   Running it again is safe: it resets the admin password to the one in `.env` and never overwrites settings you changed in the admin.
+5. **Run the site.**
+   ```bash
+   php spark serve
+   ```
+   - Website: http://localhost:8080
+   - Admin: http://localhost:8080/admin
+
+## Using the admin
+
+| Section | What it does |
+| --- | --- |
+| Programs | Performances, workshops, productions and so on. A program shows as **Upcoming** until its last day, then moves to **Previous** automatically. Untick "Show on website" to keep a draft. |
+| Gallery | Upload several photos at once. They're resized automatically (1920 px max plus a thumbnail). Drag photos to set their order. Link photos to a program to show them on that program's page. |
+| Enquiries | Messages from the "Join a class" form, with one-click WhatsApp or email replies. |
+| Site settings | Name, WhatsApp number, Instagram links, address, email, and the search-engine title and description. |
+| Account | Change your name, login email or password. |
+
+To reset a forgotten admin password, set `admin.password` in `.env` and run `php spark db:seed AdminSeeder`.
+
+## Running under XAMPP Apache instead of `spark serve`
+
+Point a virtual host's `DocumentRoot` at the `public/` folder, enable `mod_rewrite`, and set `app.baseURL` to that host's address.
+Only `public/` should ever be reachable from the web.
+
+## Going live later
+
+- Set `CI_ENVIRONMENT = production`, use HTTPS, and set `app.baseURL` to the real domain.
+- Back up the database and `public/uploads/`, which holds the posters and gallery photos.
+- This is a PHP and MySQL application, so it can't be hosted on GitHub Pages. It needs PHP hosting.
+
+## Project layout
+
+```
+app/Controllers/        public pages (Home, Programs, Gallery, Enquiry, Seo)
+app/Controllers/Admin/  admin screens
+app/Models/             programs, gallery, enquiries, settings, users
+app/Views/site/         public templates      app/Views/admin/  admin templates
+app/Helpers/site_helper.php   settings, WhatsApp links, formatting helpers
+public/assets/          site.css / site.js (scroll film), admin.css / admin.js
+public/frames/          the 360-frame dance film (desktop and mobile sets)
+public/uploads/         admin uploads (not in git)
 ```
 
-## Where things are
-
-| What | File |
-| --- | --- |
-| School name, description, keywords, WhatsApp number, Instagram, site URL | `lib/site.ts` |
-| Page content (about, founder, courses, gallery, contact) | `app/page.tsx` |
-| Scroll-driven dance animation | `components/ScrollSequence.tsx` |
-| SEO: title, description, Open Graph, Twitter, canonical | `app/layout.tsx` |
-| Structured data (JSON-LD) for Google | `JsonLd` in `app/page.tsx` |
-| `robots.txt`, `sitemap.xml`, web manifest | `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts` |
-| Social share image (1200×630) | `public/og.jpg` |
-| Styles | `app/globals.css` |
-| Animation frames (desktop 1920×1080, mobile 1080×1920) | `public/frames/` |
-
-Moving to a custom domain? Set `NEXT_PUBLIC_SITE_URL` (and clear `NEXT_PUBLIC_BASE_PATH`) in the workflow, so the canonical URL, sitemap and share tags point to the new address.
-
-The 4K source frames are not part of this repo (see `.gitignore`).
+The 4K source footage (`Dancer_4K/`, `Dancer_4K mobile/`) is kept out of git.
