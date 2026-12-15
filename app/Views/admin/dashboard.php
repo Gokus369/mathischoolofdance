@@ -6,10 +6,10 @@
 <p class="hello">Namaskaram, <?= esc(explode(' ', (string) $adminName)[0]) ?>. Here is what's happening at Mathi.</p>
 
 <div class="stats">
-  <a href="<?= site_url('admin/programs') ?>" class="stat"><span>Upcoming programs</span><b><?= $counts['upcoming'] ?></b><small><?= $counts['drafts'] ?> draft<?= $counts['drafts'] === 1 ? '' : 's' ?></small></a>
-  <a href="<?= site_url('admin/programs?tab=past') ?>" class="stat"><span>Previous programs</span><b><?= $counts['past'] ?></b><small>in the archive</small></a>
+  <a href="<?= site_url('admin/programs') ?>" class="stat"><span>Upcoming programs</span><b><?= $counts['upcoming'] ?></b><small><?= $counts['past'] ?> previous · <?= $counts['drafts'] ?> draft<?= $counts['drafts'] === 1 ? '' : 's' ?></small></a>
+  <a href="<?= site_url('admin/registrations?status=new') ?>" class="stat accent"><span>New registrations</span><b><?= $newRegs ?></b><small><?= $regTotal ?> in total</small></a>
   <a href="<?= site_url('admin/gallery') ?>" class="stat"><span>Gallery photos</span><b><?= $photoCount ?></b><small>across all categories</small></a>
-  <a href="<?= site_url('admin/enquiries?show=unread') ?>" class="stat accent"><span>New enquiries</span><b><?= $unread ?></b><small><?= $enqTotal ?> in total</small></a>
+  <a href="<?= site_url('admin/enquiries?show=unread') ?>" class="stat"><span>New enquiries</span><b><?= $unread ?></b><small><?= $enqTotal ?> in total</small></a>
 </div>
 
 <div class="cols">
@@ -47,6 +47,24 @@
     <?php endif ?>
   </section>
 </div>
+
+<section class="card">
+  <header class="card-head"><h2>Latest registrations</h2><a href="<?= site_url('admin/registrations') ?>" class="link">All registrations →</a></header>
+  <?php if ($regs): ?>
+    <ul class="rows">
+      <?php foreach ($regs as $r): ?>
+        <li class="<?= $r['status'] === 'new' ? 'unread' : '' ?>">
+          <span class="avatar"><?= esc(mb_strtoupper(mb_substr($r['student_name'], 0, 1))) ?></span>
+          <div class="grow"><a href="<?= site_url('admin/registrations/' . $r['id']) ?>" class="strong"><?= esc($r['student_name']) ?></a><small class="muted"><?= esc($r['class_name']) ?> · <?= esc($r['level']) ?> · <?= \App\Models\RegistrationModel::age($r['date_of_birth']) ?> yrs</small></div>
+          <span class="st st-<?= esc($r['status']) ?>"><?= esc(\App\Models\RegistrationModel::STATUSES[$r['status']] ?? $r['status']) ?></span>
+          <time class="muted sm"><?= date('j M', strtotime($r['created_at'])) ?></time>
+        </li>
+      <?php endforeach ?>
+    </ul>
+  <?php else: ?>
+    <div class="blank"><p>No registrations yet. Sign-ups from the website's “Join a class” form will appear here.</p></div>
+  <?php endif ?>
+</section>
 
 <section class="card">
   <header class="card-head"><h2>Recently added photos</h2><a href="<?= site_url('admin/gallery') ?>" class="link">Manage gallery →</a></header>

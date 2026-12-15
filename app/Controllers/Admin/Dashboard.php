@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Models\EnquiryModel;
 use App\Models\GalleryModel;
 use App\Models\ProgramModel;
+use App\Models\RegistrationModel;
 
 class Dashboard extends AdminController
 {
@@ -20,6 +21,8 @@ class Dashboard extends AdminController
             'photos'    => model(GalleryModel::class)->orderBy('id', 'DESC')->findAll(6),
             'photoCount'=> model(GalleryModel::class)->countAllResults(),
             'enqTotal'  => model(EnquiryModel::class)->countAllResults(),
+            'regs'      => model(RegistrationModel::class)->orderBy('id', 'DESC')->findAll(5),
+            'regTotal'  => model(RegistrationModel::class)->countAllResults(),
         ]);
     }
 }

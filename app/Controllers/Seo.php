@@ -12,6 +12,7 @@ class Seo extends BaseController
             ['loc' => site_url('/'), 'priority' => '1.0', 'changefreq' => 'weekly'],
             ['loc' => site_url('programs'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => site_url('gallery'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => site_url('register'), 'priority' => '0.8', 'changefreq' => 'monthly'],
         ];
         foreach (model(ProgramModel::class)->where('is_published', 1)->orderBy('start_date', 'DESC')->findAll() as $p) {
             $urls[] = [

@@ -10,6 +10,8 @@ $routes->get('programs', 'Programs::index');
 $routes->get('programs/(:segment)', 'Programs::show/$1');
 $routes->get('gallery', 'Gallery::index');
 $routes->post('enquiry', 'Enquiry::submit');
+$routes->get('register', 'Register::index');
+$routes->post('register', 'Register::submit');
 $routes->get('sitemap.xml', 'Seo::sitemap');
 $routes->get('robots.txt', 'Seo::robots');
 
@@ -34,6 +36,12 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->post('gallery/(:num)', 'Gallery::update/$1');
     $routes->post('gallery/(:num)/delete', 'Gallery::delete/$1');
     $routes->post('gallery/sort', 'Gallery::sort');
+
+    $routes->get('registrations', 'Registrations::index');
+    $routes->get('registrations/export', 'Registrations::export');
+    $routes->get('registrations/(:num)', 'Registrations::show/$1');
+    $routes->post('registrations/(:num)', 'Registrations::update/$1');
+    $routes->post('registrations/(:num)/delete', 'Registrations::delete/$1');
 
     $routes->get('enquiries', 'Enquiries::index');
     $routes->get('enquiries/(:num)', 'Enquiries::show/$1');

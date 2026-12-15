@@ -291,3 +291,25 @@ const nav = document.getElementById('nav');
     if (t) setTimeout(() => t.scrollIntoView(), 50);
   }
 })();
+
+/* ---------- Registration form: highlight the guardian field for under-18s ---------- */
+(() => {
+  const dob = document.querySelector('[data-dob]');
+  const box = document.querySelector('[data-guardian]');
+  if (!dob || !box) return;
+  const input = box.querySelector('input');
+  const update = () => {
+    let minor = false;
+    if (dob.value) {
+      const b = new Date(dob.value + 'T00:00:00'), t = new Date();
+      let age = t.getFullYear() - b.getFullYear();
+      if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) age--;
+      minor = age < 18;
+    }
+    box.classList.toggle('need', minor);
+    input.required = minor;
+  };
+  dob.addEventListener('change', update);
+  dob.addEventListener('input', update);
+  update();
+})();

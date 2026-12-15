@@ -81,7 +81,7 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
     <li><a href="<?= site_url('programs') ?>"<?= url_is('programs*') ? ' class="cur"' : '' ?>>Programs</a></li>
     <li><a href="<?= site_url('gallery') ?>"<?= url_is('gallery*') ? ' class="cur"' : '' ?>>Gallery</a></li>
     <li><a href="<?= $h ?>#contact">Contact</a></li>
-    <li><a href="<?= $h ?>#enquire" class="btn">Join a Class</a></li>
+    <li><a href="<?= site_url('register') ?>" class="btn<?= url_is('register*') ? ' cur' : '' ?>">Join a Class</a></li>
   </ul>
 </nav>
 
@@ -120,7 +120,7 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
           <li><a href="<?= site_url('programs') ?>">Upcoming programs</a></li>
           <li><a href="<?= site_url('programs?show=previous') ?>">Previous programs</a></li>
           <li><a href="<?= site_url('gallery') ?>">Gallery</a></li>
-          <li><a href="<?= $h ?>#enquire">Join a class</a></li>
+          <li><a href="<?= site_url('register') ?>">Join a class</a></li>
         </ul>
       </div>
     </div>

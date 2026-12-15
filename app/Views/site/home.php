@@ -154,10 +154,10 @@
       <p class="lead reveal d2" style="max-width:44ch">Four dance styles for every age and level, plus workshops and bespoke choreography for events throughout the year.</p>
     </div>
     <div class="courses">
-      <article class="course reveal"><div class="num">01</div><h3>Bharatanatyam</h3><p>Classical training from the first adavu to the complete margam.</p><ul><li>Adavus &amp; foundations</li><li>Margam repertoire</li><li>Stage preparation</li></ul></article>
-      <article class="course reveal d1"><div class="num">02</div><h3>Mohiniyattam</h3><p>The dance of the enchantress from Kerala, with swaying movement and lyrical grace.</p><ul><li>Basic steps &amp; chuzhippu</li><li>Hastas &amp; expression</li><li>Traditional items</li></ul></article>
-      <article class="course reveal d2"><div class="num">03</div><h3>Semi-classical</h3><p>Classical grammar in a freer style, choreographed for the stage and for joy.</p><ul><li>Stage choreography</li><li>Group performances</li><li>Festival programmes</li></ul></article>
-      <article class="course reveal d3"><div class="num">04</div><h3>Bollywood</h3><p>High-energy, expressive and fun. Film dance for celebrations, events and fitness.</p><ul><li>Fun choreography</li><li>Events &amp; weddings</li><li>Kids &amp; adult groups</li></ul></article>
+      <article class="course reveal"><div class="num">01</div><h3>Bharatanatyam</h3><p>Classical training from the first adavu to the complete margam.</p><ul><li>Adavus &amp; foundations</li><li>Margam repertoire</li><li>Stage preparation</li></ul><a class="course-cta" href="<?= site_url('register?class=bharatanatyam') ?>">Register</a></article>
+      <article class="course reveal d1"><div class="num">02</div><h3>Mohiniyattam</h3><p>The dance of the enchantress from Kerala, with swaying movement and lyrical grace.</p><ul><li>Basic steps &amp; chuzhippu</li><li>Hastas &amp; expression</li><li>Traditional items</li></ul><a class="course-cta" href="<?= site_url('register?class=mohiniyattam') ?>">Register</a></article>
+      <article class="course reveal d2"><div class="num">03</div><h3>Semi-classical</h3><p>Classical grammar in a freer style, choreographed for the stage and for joy.</p><ul><li>Stage choreography</li><li>Group performances</li><li>Festival programmes</li></ul><a class="course-cta" href="<?= site_url('register?class=semi-classical') ?>">Register</a></article>
+      <article class="course reveal d3"><div class="num">04</div><h3>Bollywood</h3><p>High-energy, expressive and fun. Film dance for celebrations, events and fitness.</p><ul><li>Fun choreography</li><li>Events &amp; weddings</li><li>Kids &amp; adult groups</li></ul><a class="course-cta" href="<?= site_url('register?class=bollywood') ?>">Register</a></article>
     </div>
   </div>
 </section>
