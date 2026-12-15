@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathi School of Dance — Bharatanatyam, Mohiniyattam &amp; more · UK</title>
+<meta name="description" content="Mathi School of Dance (Nandini's Art Space), UK: Bharatanatyam, Mohiniyattam, Semi-classical and Bollywood classes, workshops and choreography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6b1020;
+    --maroon-deep:#3a0810;
+    --gold:#d4a54a;
+    --gold-soft:#e9cf91;
+    --cream:#f7efe1;
+    --ink:#120806;
+    --stone:#2a1c15;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Loader ---------- */
+  #loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .9s ease, visibility .9s}
+  #loader.done{opacity:0;visibility:hidden}
+  .loader-mark{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.18em;color:var(--gold-soft);font-weight:400}
+  .loader-bar{width:min(260px,60vw);height:1px;background:rgba(212,165,74,.2);position:relative;overflow:hidden}
+  .loader-bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .2s}
+  .loader-pct{font-size:.72rem;letter-spacing:.4em;color:rgba(247,239,225,.5)}
+
+  /* ---------- Nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);transition:background .5s, padding .5s, backdrop-filter .5s}
+  nav.solid{background:rgba(18,8,6,.82);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid rgba(212,165,74,.15)}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand b{font-family:var(--serif);font-weight:500;font-size:1.65rem;letter-spacing:.12em;color:var(--gold-soft)}
+  .brand small{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(247,239,225,.6);margin-top:5px}
+  .nav-links{display:flex;gap:clamp(18px,2.6vw,38px);align-items:center;list-style:none}
+  .nav-links a{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,239,225,.78);position:relative;transition:color .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+  .nav-links a:hover{color:var(--gold-soft)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border:1px solid var(--gold);color:var(--gold-soft);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;transition:background .4s,color .4s;cursor:pointer;background:transparent;font-family:var(--sans)}
+  .btn:hover{background:var(--gold);color:var(--ink)}
+  .btn.fill{background:var(--gold);color:var(--ink)}
+  .btn.fill:hover{background:var(--gold-soft)}
+  .nav-links .btn{padding:10px 22px}
+  .nav-links .btn::after{display:none}
+  .burger{display:none;background:none;border:0;width:30px;height:20px;position:relative;cursor:pointer}
+  .burger span{position:absolute;left:0;right:0;height:1px;background:var(--gold-soft);transition:transform .3s,opacity .3s}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:18px}
+  nav.open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  nav.open .burger span:nth-child(2){opacity:0}
+  nav.open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+  /* ---------- Cinematic scroll sequence ---------- */
+  #sequence{position:relative;height:800vh}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;
+    background:radial-gradient(ellipse 70% 60% at 50% 55%, #3a1b10 0%, #1a0b07 55%, #0b0403 100%)}
+  .stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(rgba(212,165,74,.18) 1px, transparent 1.6px);background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%)}
+  .film{position:absolute;inset:0;will-change:clip-path;z-index:1}
+  #frames{position:absolute;inset:0;width:100%;height:100%}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse at center, transparent 50%, rgba(18,8,6,.6) 100%),
+      linear-gradient(to bottom, rgba(18,8,6,.5) 0%, transparent 20%, transparent 68%, rgba(18,8,6,.85) 100%)}
+  .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1.2s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+  /* the temple arch outline */
+  .arch-line{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border:1px solid rgba(212,165,74,.8);will-change:transform,width,height,opacity}
+  .arch-line.outer{border-color:rgba(212,165,74,.32)}
+  .arch-line.inner::after{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 18px rgba(212,165,74,.8)}
+
+  .stage .eyebrow{display:flex;align-items:center;gap:14px;font-size:.7rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .stage .eyebrow::before{content:"";width:calc(38px * var(--o,1));height:1px;background:var(--gold)}
+
+  /* intro / outro text that flanks the arch */
+  .side{position:absolute;z-index:3;pointer-events:none;top:50%;transform:translateY(-50%);width:calc(50vw - var(--aw,320px)/2 - 9vw)}
+  .side.on{pointer-events:auto}
+  .side .mv{will-change:transform,opacity}
+  .side.l{right:calc(50% + var(--aw,320px)/2 + 5vw);text-align:right}
+  .side.l .eyebrow{flex-direction:row-reverse}
+  .side.r{left:calc(50% + var(--aw,320px)/2 + 5vw);text-align:left}
+  .side .big{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,8.4vw,9.5rem);line-height:.86;color:var(--gold-soft);letter-spacing:.01em}
+  .side .mid{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,3.1rem);line-height:1.05}
+  .side .mid em{display:block;font-style:italic;color:var(--gold-soft)}
+  .side p{margin-top:16px;font-size:clamp(.9rem,1.1vw,1.02rem);color:rgba(247,239,225,.75)}
+  .side .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .side .btns .btn{padding:12px 22px}
+  .side .btn svg{width:16px;height:16px}
+
+  /* story chapters (full-screen part) */
+  .chapter{position:absolute;z-index:3;opacity:0;pointer-events:none;will-change:opacity,transform;max-width:min(520px,88vw)}
+  .chapter.on{pointer-events:auto}
+  .chapter .roman{position:absolute;z-index:-1;bottom:100%;margin-bottom:-.12em;font-family:var(--serif);font-size:clamp(5rem,9vw,8rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(212,165,74,.35);pointer-events:none}
+  .chapter h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:clamp(2.4rem,5.4vw,4.6rem);text-shadow:0 4px 40px rgba(0,0,0,.55)}
+  .chapter h2 em{font-style:italic;color:var(--gold-soft)}
+  .chapter p{margin-top:20px;font-size:clamp(.95rem,1.2vw,1.08rem);color:rgba(247,239,225,.86);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  .c-2{left:clamp(20px,7vw,110px);bottom:15vh}
+  .c-2 .roman,.c-4 .roman{left:-.12em}
+  .c-3{right:clamp(90px,10vw,170px);top:34vh;text-align:right}
+  .c-3 .eyebrow,.c-5 .eyebrow{flex-direction:row-reverse}
+  .c-3 .roman,.c-5 .roman{right:-.04em}
+  .c-4{left:clamp(20px,7vw,110px);top:36vh}
+  .c-5{right:clamp(90px,10vw,170px);bottom:16vh;text-align:right}
+
+  .scroll-hint{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,239,225,.65)}
+  .scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+  .rail{position:absolute;z-index:4;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+  .rail button{background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:12px;color:rgba(247,239,225,.45);font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase}
+  .rail button span{opacity:0;transform:translateX(6px);transition:.4s}
+  .rail button i{width:18px;height:1px;background:currentColor;transition:width .4s,background .4s}
+  .rail button.active{color:var(--gold-soft)}
+  .rail button.active i{width:40px;background:var(--gold)}
+  .rail button.active span,.rail button:hover span{opacity:1;transform:none}
+  .counter{position:absolute;z-index:4;left:clamp(20px,4vw,56px);bottom:30px;font-family:var(--serif);font-size:.95rem;letter-spacing:.15em;color:rgba(247,239,225,.55)}
+  .counter b{color:var(--gold-soft);font-weight:500}
+  .progress{position:absolute;z-index:4;left:0;bottom:0;height:2px;width:100%;background:rgba(212,165,74,.12)}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--gold));transform-origin:left;transform:scaleX(0)}
+
+  @media (max-width:820px){
+    #sequence{height:620vh}
+    .side{top:auto;transform:none;left:22px !important;right:22px !important;width:auto;text-align:center !important}
+    .side.l{bottom:calc(100% - var(--atop,200px) + 22px)}
+    .side.r{top:calc(var(--abot,600px) + 22px)}
+    .side .eyebrow{justify-content:center;flex-direction:row !important;margin-bottom:10px;font-size:.6rem}
+    .side .big{font-size:clamp(3rem,16vw,4.6rem)}
+    .side .mid{font-size:clamp(1.35rem,6vw,1.8rem)}
+    .side .mid em{display:inline}
+    .side p{margin-top:8px;font-size:.85rem}
+    .side .btns{justify-content:center;margin-top:14px}
+    .side .btns .btn{padding:11px 18px;font-size:.64rem}
+    .vignette{background:linear-gradient(to bottom, rgba(18,8,6,.55) 0%, transparent 22%, transparent 45%, rgba(18,8,6,.92) 100%)}
+    .chapter{left:22px !important;right:22px !important;top:auto !important;bottom:12vh !important;text-align:left !important;max-width:none}
+    .chapter .eyebrow{flex-direction:row !important}
+    .chapter .roman{left:-.04em !important;right:auto !important;font-size:4.6rem}
+    .chapter h2{font-size:clamp(2rem,9vw,2.7rem)}
+    .chapter p{font-size:.92rem;margin-top:12px}
+    .counter{bottom:18px;font-size:.8rem}
+    .scroll-hint{bottom:14px}
+    .scroll-hint span{display:none}
+  }
+
+  /* ---------- Content sections ---------- */
+  section.block{position:relative;padding:clamp(90px,13vw,170px) clamp(20px,6vw,90px)}
+  .wrap{max-width:1240px;margin:0 auto}
+  .label{display:inline-flex;align-items:center;gap:14px;font-size:.7rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+  .label::before{content:"";width:38px;height:1px;background:var(--gold)}
+  h3.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.01em}
+  h3.title em{font-style:italic;color:var(--gold-soft)}
+  .lead{font-size:clamp(1rem,1.25vw,1.12rem);color:rgba(247,239,225,.75);max-width:58ch;margin-top:24px}
+  .motif{display:block;margin:0 auto;width:120px;height:24px;opacity:.75}
+
+  .reveal{opacity:0;transform:translateY(46px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+  /* About */
+  #about{background:linear-gradient(180deg,var(--ink) 0%,#1d0d09 100%)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+  .frame-img{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .frame-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .frame-img.in img{transform:scale(1)}
+  .frame-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(233,207,145,.45);pointer-events:none}
+  .about-img{position:relative}
+  .about-img .small{position:absolute;width:44%;right:-8%;bottom:-10%;aspect-ratio:1;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:46px;background:rgba(212,165,74,.2);border:1px solid rgba(212,165,74,.2)}
+  .pillars div{background:#1a0b08;padding:22px 18px}
+  .pillars b{display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--gold-soft)}
+  .pillars span{font-size:.78rem;color:rgba(247,239,225,.6);letter-spacing:.04em}
+
+  /* Marquee */
+  .marquee{overflow:hidden;border-top:1px solid rgba(212,165,74,.2);border-bottom:1px solid rgba(212,165,74,.2);padding:26px 0;background:var(--maroon-deep)}
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:marq 38s linear infinite}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.6rem);color:var(--gold-soft);white-space:nowrap;display:flex;align-items:center;gap:56px}
+  .marquee span::after{content:"✦";font-style:normal;font-size:.9rem;color:var(--gold)}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* Guru */
+  #guru{background:#1d0d09;overflow:hidden}
+  .guru-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+  .guru-quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.3;color:var(--cream);margin-top:30px;padding-left:28px;border-left:1px solid var(--gold)}
+  .guru-name{margin-top:28px;font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+  .parallax{will-change:transform}
+
+  /* Courses */
+  #courses{background:var(--cream);color:var(--ink)}
+  #courses .label{color:var(--maroon)}
+  #courses .label::before{background:var(--maroon)}
+  #courses h3.title em{color:var(--maroon)}
+  #courses .lead{color:rgba(18,8,6,.7)}
+  .course-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:70px}
+  .course{position:relative;background:#fff8ec;border:1px solid rgba(107,16,32,.14);padding:36px 28px 34px;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,background .6s;overflow:hidden}
+  .course::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--maroon),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .6s}
+  .course:hover{transform:translateY(-10px);box-shadow:0 30px 60px -20px rgba(107,16,32,.35)}
+  .course:hover::before{transform:scaleX(1)}
+  .course .num{font-family:var(--serif);font-size:3.4rem;line-height:1;color:rgba(107,16,32,.15);font-weight:500}
+  .course h4{font-family:var(--serif);font-weight:500;font-size:1.75rem;margin:18px 0 10px;color:var(--maroon)}
+  .course p{font-size:.92rem;color:rgba(18,8,6,.7)}
+  .course ul{list-style:none;margin-top:18px;font-size:.8rem;letter-spacing:.06em;color:rgba(18,8,6,.6)}
+  .course li{padding:7px 0;border-top:1px dashed rgba(107,16,32,.18)}
+
+  /* Margams / journey */
+  #journey{background:linear-gradient(180deg,#1d0d09,var(--ink))}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);margin-top:70px;position:relative}
+  .steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(212,165,74,.3)}
+  .step{padding-right:20px;position:relative}
+  .step i{display:block;width:19px;height:19px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--ink);margin-bottom:28px;transition:background .5s}
+  .step:hover i{background:var(--gold)}
+  .step b{display:block;font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--gold-soft)}
+  .step span{font-size:.84rem;color:rgba(247,239,225,.62)}
+
+  /* Gallery */
+  #gallery{background:var(--ink)}
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px;margin-top:64px}
+  .g{position:relative;overflow:hidden;cursor:zoom-in}
+  .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s;filter:saturate(.85)}
+  .g:hover img{transform:scale(1.07);filter:saturate(1.1)}
+  .g::after{content:attr(data-cap);position:absolute;left:18px;bottom:14px;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--cream);opacity:0;transform:translateY(10px);transition:.5s;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .g:hover::after{opacity:1;transform:none}
+  .g1{grid-column:span 5;grid-row:span 3}
+  .g2{grid-column:span 4;grid-row:span 2}
+  .g3{grid-column:span 3;grid-row:span 2}
+  .g4{grid-column:span 3;grid-row:span 1}
+  .g5{grid-column:span 4;grid-row:span 1}
+  .g6{grid-column:span 7;grid-row:span 2}
+  .g7{grid-column:span 5;grid-row:span 2}
+  #lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,4,3,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.5s;cursor:zoom-out;padding:4vw}
+  #lightbox.open{opacity:1;visibility:visible}
+  #lightbox img{max-height:88vh;max-width:100%;box-shadow:0 40px 80px rgba(0,0,0,.7);transform:scale(.94);transition:transform .5s}
+  #lightbox.open img{transform:none}
+
+  /* Board */
+  #board{background:#1d0d09}
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+  .member{display:flex;gap:28px;align-items:flex-start;padding:36px;border:1px solid rgba(212,165,74,.18);background:linear-gradient(140deg,rgba(107,16,32,.18),transparent 70%)}
+  .avatar{flex:none;width:86px;height:86px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2rem;color:var(--gold-soft);background:var(--maroon-deep)}
+  .member h4{font-family:var(--serif);font-weight:500;font-size:1.7rem}
+  .member small{display:block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:4px 0 14px}
+  .member p{font-size:.94rem;color:rgba(247,239,225,.7)}
+
+  /* CTA */
+  #register{position:relative;overflow:hidden;text-align:center;padding:clamp(120px,16vw,220px) 20px}
+  #register .bg{position:absolute;inset:-12% 0;background:url('frames/desktop/frame_0340.jpg') center/cover;filter:brightness(.38) saturate(.9)}
+  #register .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(58,8,16,.35),rgba(18,8,6,.92))}
+  #register .wrap{position:relative}
+  #register h3.title{font-size:clamp(2.8rem,7vw,6rem)}
+  #register .lead{margin:24px auto 0}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+
+  /* Footer */
+  footer{background:#0c0504;padding:90px clamp(20px,6vw,90px) 34px;border-top:1px solid rgba(212,165,74,.15)}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px}
+  .foot h5{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:400}
+  .foot p,.foot li{font-size:.9rem;color:rgba(247,239,225,.62);list-style:none}
+  .foot li{margin-bottom:9px}
+  .foot li a:hover{color:var(--gold-soft)}
+  .social{display:flex;gap:12px;margin-top:24px}
+  .social a{width:42px;height:42px;border:1px solid rgba(212,165,74,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.4s}
+  .social a:hover{background:var(--gold);color:var(--ink)}
+  .social svg{width:17px;height:17px}
+  .copy{margin-top:70px;padding-top:26px;border-top:1px solid rgba(212,165,74,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.75rem;color:rgba(247,239,225,.4);letter-spacing:.06em}
+
+  /* WhatsApp */
+  .wa-float{position:fixed;right:clamp(16px,2.4vw,30px);bottom:clamp(16px,2.4vw,30px);z-index:60;display:flex;align-items:center;gap:0;background:#25D366;color:#fff;border-radius:40px;height:58px;padding:0 17px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:gap .4s,padding .4s,transform .3s;overflow:hidden}
+  .wa-float svg{width:24px;height:24px;flex:none}
+  .wa-float span{max-width:0;overflow:hidden;white-space:nowrap;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:max-width .45s}
+  .wa-float:hover{gap:10px;padding:0 22px;transform:translateY(-3px)}
+  .wa-float:hover span{max-width:160px}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:40px;border:2px solid #25D366;animation:waPulse 2.4s ease-out infinite}
+  @keyframes waPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+  .btn.wa{border-color:#25D366;color:#fff;background:#25D366}
+  .btn.wa:hover{background:#1ebe5a;color:#fff}
+  .btn.wa svg{width:18px;height:18px}
+  .social a.wa-ico:hover{background:#25D366;color:#fff;border-color:#25D366}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .courses{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr);row-gap:46px}
+    .steps::before{display:none}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:820px){
+    .nav-links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:30px;background:rgba(12,5,4,.97);opacity:0;visibility:hidden;transition:.4s}
+    nav.open .nav-links{opacity:1;visibility:visible}
+    .nav-links a{font-size:.95rem}
+    .burger{display:block;z-index:2}
+    .about-grid,.guru-grid,.board{grid-template-columns:1fr}
+    .about-img .small{right:-2%}
+    .rail{display:none}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}
+    .g{grid-column:span 1 !important;grid-row:span 1 !important}
+    .g1,.g6{grid-column:span 2 !important;grid-row:span 2 !important}
+    .member{flex-direction:column;padding:28px}
+  }
+  @media (max-width:560px){
+    .courses,.foot{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .pillars{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grain,.marquee-track,.scroll-hint i,.wa-float::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark">MATHI</div>
+  <div class="loader-bar"><i id="loadBar"></i></div>
+  <div class="loader-pct" id="loadPct">PREPARING THE STAGE · 0%</div>
+</div>
+
+<nav id="nav">
+  <a href="#top" class="brand"><b>Mathi</b><small>School of Dance</small></a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#register" class="btn">Join a Class</a></li>
+  </ul>
+</nav>
+
+<!-- ================= CINEMATIC SCROLL SEQUENCE ================= -->
+<section id="sequence">
+  <div class="stage" id="top">
+    <div class="film" id="film">
+      <canvas id="frames"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+    </div>
+    <div class="arch-line outer" id="archB"></div>
+    <div class="arch-line inner" id="archA"></div>
+
+    <!-- intro: flanks the closed arch -->
+    <div class="side l intro"><div class="mv">
+      <div class="eyebrow">School of Dance · UK</div>
+      <h1 class="big">Mathi</h1>
+    </div></div>
+    <div class="side r intro"><div class="mv">
+      <h2 class="mid">The art of <em>Bharatanatyam</em></h2>
+      <p>Bhava · Raga · Tala, where emotion, melody and rhythm become one.</p>
+    </div></div>
+
+    <div class="chapter c-2" data-start="0.20" data-end="0.345" data-dir="-1">
+      <span class="roman">I</span>
+      <div class="eyebrow">Salangai</div>
+      <h2>Every journey begins <em>with a single step</em></h2>
+      <p>Bells at the ankle, alta on the feet. The first beat of the foot on stone is a prayer to the earth that carries us.</p>
+    </div>
+    <div class="chapter c-3" data-start="0.36" data-end="0.505" data-dir="1">
+      <span class="roman">II</span>
+      <div class="eyebrow">Aaharya</div>
+      <h2>Woven in silk, <em>bound by tradition</em></h2>
+      <p>Pleats that bloom like a fan, temple jewellery that catches the light. Each detail has been carried down through generations.</p>
+    </div>
+    <div class="chapter c-4" data-start="0.52" data-end="0.665" data-dir="-1">
+      <span class="roman">III</span>
+      <div class="eyebrow">Abhinaya</div>
+      <h2>The eyes speak <em>what words cannot</em></h2>
+      <p>A glance, a mudra, a quiet smile. Abhinaya turns a story into something you feel.</p>
+    </div>
+    <div class="chapter c-5" data-start="0.68" data-end="0.83" data-dir="1">
+      <span class="roman">IV</span>
+      <div class="eyebrow">Nritta</div>
+      <h2>Geometry in <em>motion</em></h2>
+      <p>Araimandi, adavus and the lines of the body traced against the temple pillars. Discipline lets the dancer move freely.</p>
+    </div>
+
+    <!-- outro: the arch closes on the namaskaram -->
+    <div class="side l outro"><div class="mv">
+      <div class="eyebrow">V · Namaskaram</div>
+      <h2 class="mid">Welcome to</h2>
+      <div class="big">Mathi</div>
+    </div></div>
+    <div class="side r outro"><div class="mv">
+      <p style="margin-top:0">Bharatanatyam · Mohiniyattam · Semi-classical · Bollywood. Anyone can dance, so come and learn with us.</p>
+      <div class="btns">
+        <a href="#about" class="btn fill">Begin</a>
+        <a href="#" data-wa="I'd like to book a trial class at Mathi School of Dance." class="btn wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Book a trial</a>
+      </div>
+    </div></div>
+
+    <div class="scroll-hint" id="hint"><span>Scroll to enter</span><i></i></div>
+    <div class="rail" id="rail">
+      <button data-go="0"><span>Begin</span><i></i></button>
+      <button data-go="0.27"><span>Salangai</span><i></i></button>
+      <button data-go="0.43"><span>Aaharya</span><i></i></button>
+      <button data-go="0.59"><span>Abhinaya</span><i></i></button>
+      <button data-go="0.755"><span>Nritta</span><i></i></button>
+      <button data-go="1"><span>Namaskaram</span><i></i></button>
+    </div>
+    <div class="counter"><b id="fnum">001</b> / 360</div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="block" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <div class="frame-img"><img src="frames/desktop/frame_0130.jpg" alt="Bharatanatyam dancer in abhinaya" loading="lazy" style="object-position:55% center"></div>
+      <div class="frame-img small reveal d2"><img src="frames/desktop/frame_0010.jpg" alt="Salangai — dancer's ankle bells" loading="lazy"></div>
+    </div>
+    <div>
+      <div class="label reveal">Welcome to Mathi</div>
+      <h3 class="title reveal d1">Nandini's <em>Art Space</em></h3>
+      <p class="lead reveal d2">Mathi School of Dance is a home for Indian classical and semi-classical dance in the UK. Students of every age learn the discipline, grace and storytelling of the tradition, from their first adavu to the stage.</p>
+      <p class="lead reveal d3">Alongside regular classes, Mathi creates <strong>productions, workshops and choreography</strong> for festivals, events and seasonal celebrations such as Margazhi.</p>
+      <div class="pillars reveal d3">
+        <div><b>Nritta</b><span>Pure dance &amp; rhythm</span></div>
+        <div><b>Nritya</b><span>Expressive storytelling</span></div>
+        <div><b>Natya</b><span>Dramatic performance</span></div>
+      </div>
+      <div style="margin-top:40px" class="reveal d3"><a href="#courses" class="btn">Explore classes</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Alarippu</span><span>Jathiswaram</span><span>Shabdam</span><span>Varnam</span><span>Padam</span><span>Thillana</span><span>Mangalam</span>
+    <span>Alarippu</span><span>Jathiswaram</span><span>Shabdam</span><span>Varnam</span><span>Padam</span><span>Thillana</span><span>Mangalam</span>
+  </div>
+</div>
+
+<!-- ================= FOUNDER ================= -->
+<section class="block" id="guru">
+  <span id="founder" style="position:absolute;top:0"></span>
+  <div class="wrap guru-grid">
+    <div>
+      <div class="label reveal">The Founder</div>
+      <h3 class="title reveal d1">Rooted in <em>tradition</em>, made for the stage</h3>
+      <blockquote class="guru-quote reveal d2">Anyone can dance. Every class is about finding the rhythm that already lives inside each student.</blockquote>
+      <div class="guru-name reveal d3">Founder · Mathi School of Dance &amp; <a href="https://www.instagram.com/sirene_dansante/" target="_blank" rel="noopener" style="border-bottom:1px solid">Sirène Dansante</a></div>
+      <p class="lead reveal d3">Mathi brings classical technique, musicality and abhinaya together with a love of performance. Students take part in stage shows, productions and community events throughout the year.</p>
+    </div>
+    <div class="frame-img reveal parallax" data-speed="0.08"><img src="frames/desktop/frame_0200.jpg" alt="Dancer performing in a temple mandapam" loading="lazy" style="object-position:50% center"></div>
+  </div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section class="block" id="courses">
+  <div class="wrap">
+    <div class="course-head">
+      <div>
+        <div class="label reveal">It's time!</div>
+        <h3 class="title reveal d1">Offers more than <em>just training</em></h3>
+      </div>
+      <p class="lead reveal d2" style="max-width:44ch">Four dance styles for every age and level, plus workshops and bespoke choreography for events throughout the year.</p>
+    </div>
+    <div class="courses">
+      <article class="course reveal">
+        <div class="num">01</div>
+        <h4>Bharatanatyam</h4>
+        <p>Classical training from the first adavu to the complete margam.</p>
+        <ul><li>Adavus &amp; foundations</li><li>Margam repertoire</li><li>Stage preparation</li></ul>
+      </article>
+      <article class="course reveal d1">
+        <div class="num">02</div>
+        <h4>Mohiniyattam</h4>
+        <p>The dance of the enchantress from Kerala, with swaying movement and lyrical grace.</p>
+        <ul><li>Basic steps &amp; chuzhippu</li><li>Hastas &amp; expression</li><li>Traditional items</li></ul>
+      </article>
+      <article class="course reveal d2">
+        <div class="num">03</div>
+        <h4>Semi-classical</h4>
+        <p>Classical grammar in a freer style, choreographed for the stage and for joy.</p>
+        <ul><li>Stage choreography</li><li>Group performances</li><li>Festival programmes</li></ul>
+      </article>
+      <article class="course reveal d3">
+        <div class="num">04</div>
+        <h4>Bollywood</h4>
+        <p>High-energy, expressive and fun. Film dance for celebrations, events and fitness.</p>
+        <ul><li>Fun choreography</li><li>Events &amp; weddings</li><li>Kids &amp; adult groups</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section class="block" id="journey">
+  <div class="wrap">
+    <div class="label reveal">The Margam</div>
+    <h3 class="title reveal d1">A recital in <em>six movements</em></h3>
+    <p class="lead reveal d2">The traditional Bharatanatyam repertoire moves from invocation to celebration. It takes the dancer from pure rhythm to deep emotion and back again.</p>
+    <div class="steps">
+      <div class="step reveal"><i></i><b>Alarippu</b><span>The blossoming. An invocation in pure rhythm.</span></div>
+      <div class="step reveal d1"><i></i><b>Jathiswaram</b><span>Intricate footwork woven with melody.</span></div>
+      <div class="step reveal d2"><i></i><b>Shabdam</b><span>The first touch of story and expression.</span></div>
+      <div class="step reveal d3"><i></i><b>Varnam</b><span>The centrepiece of nritta and abhinaya.</span></div>
+      <div class="step reveal d2"><i></i><b>Padam</b><span>Slow, lyrical, deeply emotive.</span></div>
+      <div class="step reveal d3"><i></i><b>Thillana</b><span>A joyous, rhythmic finale.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="label reveal">See the Performances</div>
+    <h3 class="title reveal d1">Workshops &amp; <em>Events</em></h3>
+    <div class="gallery">
+      <figure class="g g1 reveal" data-cap="Stages"><img src="frames/desktop/frame_0270.jpg" alt="Dancer in namaskaram" loading="lazy" style="object-position:50% center"></figure>
+      <figure class="g g2 reveal d1" data-cap="Devi"><img src="frames/desktop/frame_0120.jpg" alt="Dancer's expression" loading="lazy"></figure>
+      <figure class="g g3 reveal d2" data-cap="Salangai"><img src="frames/desktop/frame_0001.jpg" alt="Ankle bells" loading="lazy"></figure>
+      <figure class="g g4 reveal d1" data-cap="Aaharya"><img src="frames/desktop/frame_0060.jpg" alt="Silk costume pleats" loading="lazy"></figure>
+      <figure class="g g5 reveal d2" data-cap="Workshops"><img src="frames/desktop/frame_0150.jpg" alt="Hand gesture" loading="lazy"></figure>
+      <figure class="g g6 reveal" data-cap="Productions"><img src="frames/desktop/frame_0180.jpg" alt="Dancer in the temple hall" loading="lazy"></figure>
+      <figure class="g g7 reveal d1" data-cap="Margazhi"><img src="frames/desktop/frame_0360.jpg" alt="Temple mandapam with lamps" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEYOND THE CLASSROOM ================= -->
+<section class="block" id="board">
+  <div class="wrap">
+    <div class="label reveal">Beyond the Classroom</div>
+    <h3 class="title reveal d1">Stages, productions <em>&amp; celebrations</em></h3>
+    <p class="lead reveal d2">Dance at Mathi doesn't stay in the studio. Students perform, collaborate and celebrate the art form together.</p>
+    <div class="board">
+      <div class="member reveal">
+        <div class="avatar">✦</div>
+        <div>
+          <h4>Workshops &amp; Choreography</h4>
+          <small>For schools, festivals &amp; events</small>
+          <p>Bespoke choreography and dance workshops for cultural events, celebrations, festivals and community groups.</p>
+        </div>
+      </div>
+      <div class="member reveal d1">
+        <div class="avatar">❋</div>
+        <div>
+          <h4>Productions &amp; Events</h4>
+          <small>Margazhi · Geethanjali '26</small>
+          <p>Seasonal showcases and productions where students of all levels share the stage, from little ones to seniors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTER CTA ================= -->
+<section id="register">
+  <div class="bg parallax" data-speed="0.15"></div>
+  <div class="wrap">
+    <svg class="motif reveal" viewBox="0 0 120 24" fill="none" stroke="#d4a54a" stroke-width="1"><path d="M0 12h44M76 12h44"/><path d="M60 2l10 10-10 10-10-10z"/><circle cx="60" cy="12" r="3" fill="#d4a54a"/></svg>
+    <div class="label reveal" style="margin-top:28px">Come learn with us</div>
+    <h3 class="title reveal d1">It's time to <em>dance</em></h3>
+    <p class="lead reveal d2">Classes are open for Bharatanatyam, Mohiniyattam, Semi-classical and Bollywood. Send us a message on Instagram to book a class or ask about workshops.</p>
+    <div class="cta-row reveal d3">
+      <a href="https://www.instagram.com/nandinis_artspace.uk/" target="_blank" rel="noopener" class="btn fill">Message us on Instagram</a>
+      <a href="#" data-wa="I'd like to book a trial class at Mathi School of Dance." class="btn wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand"><b>Mathi</b><small>School of Dance</small></a>
+        <p style="margin-top:22px;max-width:34ch">Nandini's Art Space: Bharatanatyam, Mohiniyattam, Semi-classical &amp; Bollywood in the UK.</p>
+        <div class="social">
+          <a href="#" data-wa="" class="wa-ico" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
+          <a href="https://www.instagram.com/nandinis_artspace.uk/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          
+        </div>
+      </div>
+      <div>
+        <h5>Find us</h5>
+        <p>United Kingdom<br><br><a href="https://www.instagram.com/nandinis_artspace.uk/" target="_blank" rel="noopener">@nandinis_artspace.uk</a><br><a href="#" data-wa="" target="_blank" rel="noopener">WhatsApp us</a></p>
+      </div>
+      <div>
+        <h5>Classes</h5>
+        <p>Bharatanatyam<br>Mohiniyattam<br>Semi-classical<br>Bollywood<br>Workshops &amp; Choreos</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About Mathi</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#register">Join a class</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Mathi School of Dance. All rights reserved.</span><span>Bhava · Raga · Tala</span></div>
+  </div>
+</footer>
+
+<a href="#" data-wa="" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>Chat with us</span></a>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+/* ===== WhatsApp settings: put your number here (country code + number, digits only, e.g. 447700900123) ===== */
+const WHATSAPP_NUMBER = '447471215003';
+const WHATSAPP_DEFAULT_MSG = "Hi Mathi School of Dance! I found you through your website and would like to know more about your dance classes (Bharatanatyam / Mohiniyattam / Semi-classical / Bollywood).";
+document.querySelectorAll('[data-wa]').forEach(a => {
+  const msg = a.dataset.wa ? "Hi Mathi School of Dance! " + a.dataset.wa : WHATSAPP_DEFAULT_MSG;
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+});
+(() => {
+  const FRAME_COUNT = 360;
+  const stage = document.querySelector('.stage');
+  const film = document.getElementById('film');
+  const canvas = document.getElementById('frames');
+  const ctx = canvas.getContext('2d');
+  const seq = document.getElementById('sequence');
+  const archA = document.getElementById('archA'), archB = document.getElementById('archB');
+  const intro = [...document.querySelectorAll('.side.intro')];
+  const outro = [...document.querySelectorAll('.side.outro')];
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const rail = document.getElementById('rail');
+  const railBtns = [...rail.querySelectorAll('button')];
+  const fnum = document.getElementById('fnum');
+  const prog = document.getElementById('prog');
+  const hint = document.getElementById('hint');
+  const nav = document.getElementById('nav');
+  const counter = document.querySelector('.counter');
+
+  /* ---------- Two frame sets: landscape for desktop, portrait for phones ---------- */
+  const SETS = {
+    desktop: { dir: 'frames/desktop', steps: [12, 6, 3, 1] },
+    mobile:  { dir: 'frames/mobile',  steps: [12, 6, 2] }   // every 2nd frame on phones to save data
+  };
+  for (const k in SETS) Object.assign(SETS[k], { images: new Array(FRAME_COUNT), loaded: new Uint8Array(FRAME_COUNT), count: 0, started: false });
+  const pickSet = () => (window.innerHeight > window.innerWidth * 1.05 ? 'mobile' : 'desktop');
+  let active = pickSet();
+
+  const loaderEl = document.getElementById('loader');
+  const loadBar = document.getElementById('loadBar');
+  const loadPct = document.getElementById('loadPct');
+  let revealed = false;
+  const FIRST_PASS = Math.ceil(FRAME_COUNT / 12) + 1;
+
+  function startLoading(name) {
+    const S = SETS[name]; if (S.started) return; S.started = true;
+    const order = [], seen = new Set();
+    S.steps.forEach((step, n) => {
+      for (let i = 0; i < FRAME_COUNT; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+      if (n === 0) { seen.add(FRAME_COUNT - 1); order.push(FRAME_COUNT - 1); }
+    });
+    let cursor = 0;
+    const next = () => {
+      if (cursor >= order.length) return;
+      const i = order[cursor++];
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { S.images[i] = img; S.loaded[i] = 1; S.count++; onLoad(name, i); next(); };
+      img.onerror = next;
+      img.src = `${S.dir}/frame_${String(i + 1).padStart(4, '0')}.jpg`;
+    };
+    for (let k = 0; k < 6; k++) next();
+  }
+  function onLoad(name, i) {
+    if (name !== active) return;
+    const S = SETS[name];
+    if (!revealed) {
+      const pct = Math.min(100, Math.round(S.count / FIRST_PASS * 100));
+      loadBar.style.transform = `scaleX(${pct / 100})`;
+      loadPct.textContent = `PREPARING THE STAGE · ${pct}%`;
+      if (S.count >= FIRST_PASS) { revealed = true; loaderEl.classList.add('done'); }
+    }
+    if (Math.abs(i - Math.round(curFrame)) < 14) needsDraw = true;
+  }
+  startLoading(active);
+  setTimeout(() => { if (!revealed) { revealed = true; loaderEl.classList.add('done'); } }, 9000);
+
+  function nearestLoaded(i) {
+    const L = SETS[active].loaded;
+    if (L[i]) return i;
+    for (let d = 1; d < FRAME_COUNT; d++) {
+      if (i - d >= 0 && L[i - d]) return i - d;
+      if (i + d < FRAME_COUNT && L[i + d]) return i + d;
+    }
+    return -1;
+  }
+
+  /* ---------- Canvas ---------- */
+  let W = 0, H = 0, dpr = 1;
+  function resize() {
+    const set = pickSet();
+    if (set !== active) { active = set; startLoading(set); needsDraw = true; }
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    if (w === W && h === H && d === dpr) return;        // ignore mobile URL-bar jitter
+    W = w; H = h; dpr = d;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    layoutArch();
+    needsDraw = true;
+  }
+
+  function draw(frame, zoom) {
+    const idx = nearestLoaded(frame);
+    if (idx < 0) return;
+    const img = SETS[active].images[idx];
+    const cw = canvas.width, ch = canvas.height;
+    const ir = img.naturalWidth / img.naturalHeight, cr = cw / ch;
+    let dw, dh;
+    if (cr > ir) { dw = cw; dh = cw / ir; } else { dh = ch; dw = ch * ir; }
+    dw *= zoom; dh *= zoom;
+    ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+  }
+
+  /* ---------- Arch geometry ---------- */
+  let A = null;
+  function layoutArch() {
+    const mobile = W <= 820;
+    const aw = mobile ? Math.min(W * 0.62, 340) : Math.min(Math.max(W * 0.27, 280), 480);
+    const ah = mobile ? Math.min(aw * 1.5, H * 0.5) : Math.min(aw * 1.42, H * 0.68);
+    const cy = mobile ? H * 0.53 : H * 0.55;
+    A = { l: (W - aw) / 2, r: (W - aw) / 2, t: cy - ah / 2, b: H - (cy + ah / 2), R: aw / 2, mobile };
+    stage.style.setProperty('--aw', aw + 'px');
+    stage.style.setProperty('--atop', A.t + 'px');
+    stage.style.setProperty('--abot', (cy + ah / 2) + 'px');
+  }
+
+  /* ---------- Timeline ---------- */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const OPEN_END = 0.17, CLOSE_START = 0.85, CLOSE_END = 0.965;
+  // scroll position -> video frame, so each chapter lands on the right shot
+  const KEYS = [[0, 0], [0.17, 25], [0.345, 70], [0.505, 125], [0.665, 195], [0.85, 292], [1, 359]];
+  function frameAt(p) {
+    for (let k = 1; k < KEYS.length; k++) {
+      if (p <= KEYS[k][0]) {
+        const [p0, f0] = KEYS[k - 1], [p1, f1] = KEYS[k];
+        return f0 + (f1 - f0) * ((p - p0) / (p1 - p0));
+      }
+    }
+    return FRAME_COUNT - 1;
+  }
+
+  function setArch(el, m, pad, alpha) {
+    const l = A.l * (1 - m) - pad, t = A.t * (1 - m) - pad;
+    const w = W - (A.l + A.r) * (1 - m) + pad * 2, h = H - (A.t + A.b) * (1 - m) + pad * 2;
+    const R = A.R * (1 - m) + pad;
+    el.style.transform = `translate(${l}px,${t}px)`;
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.borderRadius = `${R}px ${R}px 0 0`;
+    el.style.opacity = alpha;
+  }
+
+  function sideAnim(els, show, enterFromCenter) {
+    els.forEach(el => {
+      const dir = el.classList.contains('l') ? -1 : 1;
+      const mv = el.firstElementChild;
+      const off = (1 - show) * (A.mobile ? 70 : W * (enterFromCenter ? 0.06 : 0.22));
+      mv.style.transform = A.mobile ? `translateY(${dir * off}px)` : `translateX(${dir * off}px)`;
+      mv.style.opacity = show;
+      mv.style.filter = show < 1 ? `blur(${(1 - show) * 8}px)` : 'none';
+      el.style.setProperty('--o', show);
+      el.classList.toggle('on', show > .6);
+    });
+  }
+
+  function render(p) {
+    const open = ease(clamp(p / OPEN_END));
+    const close = ease(clamp((p - CLOSE_START) / (CLOSE_END - CLOSE_START)));
+    const m = open * (1 - close);                      // 0 = arch window, 1 = full screen
+
+    // the mask
+    const t = A.t * (1 - m), b = A.b * (1 - m), l = A.l * (1 - m), r = A.r * (1 - m), R = A.R * (1 - m);
+    film.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${R}px ${R}px 0px 0px)`;
+    setArch(archA, m, 12, clamp(1 - m * 1.6));
+    setArch(archB, m, 26, clamp(1 - m * 2.2));
+
+    // intro text flies out sideways, outro text drifts in
+    sideAnim(intro, clamp(1 - open * 1.7), false);
+    sideAnim(outro, ease(clamp((close - 0.35) / 0.65)), true);
+
+    // chapters
+    chapters.forEach(el => {
+      const s = +el.dataset.start, e = +el.dataset.end, dir = +el.dataset.dir, fade = 0.04;
+      let o = (p >= s && p <= e) ? Math.min(1, (p - s) / fade, (e - p) / fade) : 0;
+      o = ease(clamp(o));
+      const leaving = (p - s) / (e - s) > .5;
+      el.style.opacity = o;
+      el.style.transform = `translateX(${(leaving ? -dir : dir) * (1 - o) * 90}px)`;
+      el.style.filter = o < 1 ? `blur(${(1 - o) * 8}px)` : 'none';
+      el.style.setProperty('--o', o);
+      el.classList.toggle('on', o > .5);
+    });
+
+    rail.style.opacity = counter.style.opacity = clamp(m * 1.4);
+    hint.style.opacity = clamp(1 - open * 5);
+    prog.style.transform = `scaleX(${p})`;
+    let act = 0;
+    railBtns.forEach((btn, k) => { if (p >= +btn.dataset.go - 0.08) act = k; });
+    railBtns.forEach((btn, k) => btn.classList.toggle('active', k === act));
+
+    return { frame: frameAt(p), zoom: 1 + 0.14 * (1 - m) };
+  }
+
+  /* ---------- Loop ---------- */
+  let targetP = 0, curP = -1, curFrame = 0, lastFrame = -1, lastZoom = 0, needsDraw = true;
+  const seqProgress = () => {
+    const total = seq.offsetHeight - stage.clientHeight;
+    return clamp(-seq.getBoundingClientRect().top / total);
+  };
+  function onScroll() {
+    targetP = seqProgress();
+    nav.classList.toggle('solid', window.scrollY > seq.offsetHeight - stage.clientHeight - 10);
+    parallax();
+  }
+  function tick() {
+    const k = A && A.mobile ? 0.22 : 0.12;
+    const diff = targetP - curP;
+    if (curP < 0) curP = targetP; else curP += diff * k;
+    if (Math.abs(diff) < 0.0002) curP = targetP;
+    if (Math.abs(diff) > 0 || needsDraw) {
+      const { frame, zoom } = render(curP);
+      curFrame = frame;
+      const f = Math.round(frame);
+      if (f !== lastFrame || Math.abs(zoom - lastZoom) > 0.0005 || needsDraw) {
+        draw(f, zoom);
+        lastFrame = f; lastZoom = zoom; needsDraw = false;
+        fnum.textContent = String(f + 1).padStart(3, '0');
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  railBtns.forEach(btn => btn.addEventListener('click', () => {
+    const total = seq.offsetHeight - stage.clientHeight;
+    const go = +btn.dataset.go;
+    window.scrollTo({ top: seq.offsetTop + total * (go === 1 ? 0.99 : go), behavior: 'smooth' });
+  }));
+
+  /* ---- Parallax ---- */
+  const pEls = [...document.querySelectorAll('.parallax')];
+  function parallax() {
+    const vh = window.innerHeight;
+    pEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const c = (r.top + r.height / 2 - vh / 2);
+      el.style.transform = `translateY(${-c * (+el.dataset.speed)}px)`;
+    });
+  }
+
+  /* ---- Reveal on scroll ---- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal, .frame-img').forEach(el => io.observe(el));
+
+  /* ---- Mobile nav ---- */
+  document.getElementById('burger').addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  /* ---- Lightbox ---- */
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.g').forEach(g => g.addEventListener('click', () => {
+    const im = g.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  window.addEventListener('resize', () => { resize(); onScroll(); needsDraw = true; });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  resize(); onScroll(); tick();
+})();
+</script>
+</body>
+</html>
