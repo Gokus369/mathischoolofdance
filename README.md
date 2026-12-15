@@ -110,7 +110,7 @@ app/Controllers/Admin/  admin screens
 app/Models/             programs, gallery, enquiries, settings, users
 app/Views/site/         public templates      app/Views/admin/  admin templates
 app/Helpers/site_helper.php   settings, WhatsApp links, formatting helpers
-public/assets/          site.css / site.js (scroll film), admin.css / admin.js
+public/assets/          site.tw.css (Tailwind theme + components) / site.js (scroll film), admin.css / admin.js
 public/frames/          the 360-frame dance film (desktop and mobile sets)
 public/uploads/         admin uploads (not in git)
 ```

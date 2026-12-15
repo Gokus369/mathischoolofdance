@@ -36,13 +36,14 @@ class Enquiry extends BaseController
             return $back->withInput()->with('enquiry_errors', $this->validator->getErrors());
         }
 
-        $data = $this->validator->getValidated();
+        // Unpicked choice buttons (and fields a client leaves out) are simply absent.
+        $data = $this->validator->getValidated() + array_fill_keys(array_keys($rules), '');
         if (empty($data['email']) && empty($data['phone'])) {
             return $back->withInput()->with('enquiry_errors', ['email' => 'Please give an email or a phone number so we can reply.']);
         }
 
         model(EnquiryModel::class)->insert([
-            'name'        => trim($data['name']),
+            'name'        => trim((string) $data['name']),
             'email'       => $data['email'] ?: null,
             'phone'       => $data['phone'] ?: null,
             'dance_style' => $data['dance_style'] ?: null,

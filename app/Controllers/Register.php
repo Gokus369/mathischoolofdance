@@ -66,7 +66,7 @@ class Register extends BaseController
         if (! $this->validate($rules, $messages)) {
             return $back->withInput()->with('reg_errors', $this->validator->getErrors());
         }
-        $d = $this->validator->getValidated();
+        $d = $this->validator->getValidated() + array_fill_keys(array_keys($rules), '');
 
         // Date of birth must be a real past date for someone aged 3 to 100.
         $age = R::age($d['date_of_birth']);
