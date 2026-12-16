@@ -66,7 +66,7 @@
       <button data-go="0.755"><span>Nritta</span><i></i></button>
       <button data-go="1"><span>Namaskaram</span><i></i></button>
     </div>
-    <div class="counter num-lining absolute bottom-[30px] left-[clamp(20px,4vw,56px)] z-[4] font-serif text-[.95rem] tracking-[.15em] text-cream/55 max-md:bottom-[18px] max-md:text-[.8rem]"><b id="fnum" class="font-medium text-gold-soft">001</b> / 360</div>
+    <div class="counter num-lining absolute bottom-[30px] left-[clamp(20px,4vw,56px)] z-[4] font-serif text-[.95rem] tracking-[.15em] text-cream/55 max-md:bottom-[18px] max-md:text-[.8rem]"><b id="fnum" class="font-medium text-gold-soft">001</b> / 240</div>
     <div class="absolute bottom-0 left-0 z-[4] h-0.5 w-full bg-gold/10"><i id="prog"></i></div>
   </div>
 </section>

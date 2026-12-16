@@ -6,7 +6,7 @@ const nav = document.getElementById('nav');
   const seq = document.getElementById('sequence');
   if (!seq) return;
   const BASE = seq.dataset.frames.replace(/\/$/, '');
-  const FRAME_COUNT = 360;
+  const FRAME_COUNT = 240;
   const stage = document.querySelector('.stage');
   const film = document.getElementById('film');
   const canvas = document.getElementById('frames');
@@ -21,13 +21,19 @@ const nav = document.getElementById('nav');
   const prog = document.getElementById('prog');
   const counter = document.querySelector('.counter');
 
-  /* ---------- Two frame sets: landscape for desktop, portrait for phones ---------- */
+  /* ---------- Three frame sets: landscape for desktop, 3:4 for tablets, 9:16 for phones ---------- */
   const SETS = {
     desktop: { dir: BASE + '/desktop', steps: [12, 6, 3, 1] },
-    mobile:  { dir: BASE + '/mobile',  steps: [12, 6, 2] }   // every 2nd frame on phones to save data
+    tablet:  { dir: BASE + '/tablet',  steps: [12, 6, 3, 1] },
+    mobile:  { dir: BASE + '/mobile',  steps: [12, 6, 3, 1] }
   };
   for (const k in SETS) Object.assign(SETS[k], { images: new Array(FRAME_COUNT), loaded: new Uint8Array(FRAME_COUNT), count: 0, started: false });
-  const pickSet = () => (window.innerHeight > window.innerWidth * 1.05 ? 'mobile' : 'desktop');
+  // portrait screens: tall phones get the 9:16 set, squarer tablets the 3:4 set
+  const pickSet = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (h <= w * 1.05) return 'desktop';
+    return w / h > 0.66 ? 'tablet' : 'mobile';
+  };
   let active = pickSet();
 
   const loaderEl = document.getElementById('loader');
@@ -115,7 +121,7 @@ const nav = document.getElementById('nav');
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const INTRO_END = 0.09, OUTRO_START = 0.86, OUTRO_END = 0.95;
   // scroll position -> video frame, so each chapter lands on the right shot
-  const KEYS = [[0, 0], [0.12, 22], [0.33, 68], [0.505, 125], [0.665, 195], [0.85, 292], [1, 359]];
+  const KEYS = [[0, 0], [0.12, 10], [0.33, 45], [0.505, 88], [0.665, 118], [0.85, 182], [1, 239]];
   function frameAt(p) {
     for (let k = 1; k < KEYS.length; k++) {
       if (p <= KEYS[k][0]) {
