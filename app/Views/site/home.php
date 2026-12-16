@@ -75,8 +75,8 @@
 <section class="sec bg-linear-to-b from-ink to-ink-2" id="about">
   <div class="wrap grid items-center gap-[clamp(40px,7vw,110px)] md:grid-cols-[1.05fr_1fr]">
     <div class="relative reveal">
-      <div class="frame-img"><img src="<?= frame_url('desktop', 130) ?>" alt="Bharatanatyam dancer in abhinaya" loading="lazy" class="object-[55%_center]"></div>
-      <div class="frame-img reveal d2 absolute! -right-[2%] -bottom-[10%] w-[44%] aspect-square! shadow-[0_30px_60px_rgba(0,0,0,.6)] md:-right-[8%]"><img src="<?= frame_url('desktop', 10) ?>" alt="Salangai, the dancer's ankle bells" loading="lazy"></div>
+      <div class="frame-img"><img src="<?= base_url('assets/img/founder/founder-08.jpg') ?>" alt="Nandini in abhinaya, in an orange Bharatanatyam costume" loading="lazy" class="object-[50%_30%]"></div>
+      <div class="frame-img reveal d2 absolute! -right-[2%] -bottom-[10%] w-[44%] aspect-square! shadow-[0_30px_60px_rgba(0,0,0,.6)] md:-right-[8%]"><img src="<?= base_url('assets/img/founder/founder-09.jpg') ?>" alt="Nandini and students in blue Bharatanatyam costumes" loading="lazy" class="object-[50%_35%]"></div>
     </div>
     <div>
       <div class="label reveal">Welcome to Mathi</div>
