@@ -9,6 +9,7 @@
       <div class="drop-empty"><?= admin_icon('upload') ?><span>Drop photos here or <u>browse</u></span><small>Select several at once · JPG, PNG or WebP · up to 15 MB each · resized automatically</small></div>
       <div class="drop-list" hidden></div>
       <input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple required>
+      <button type="button" class="drop-clear" hidden>Remove all</button>
     </div>
     <?= field_error('photos') ?>
     <div class="grid-3">

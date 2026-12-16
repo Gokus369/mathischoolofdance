@@ -186,7 +186,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .drop-empty small{font-size:.76rem}
 .drop.multi{min-height:150px}
 .drop-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;padding:14px;width:100%;pointer-events:none}
-.drop-list img{aspect-ratio:1;object-fit:cover;border-radius:6px;max-height:none;background:none}
+.drop-list img{aspect-ratio:1;object-fit:cover;border-radius:6px;max-height:none;background:none;display:block}
+.drop-thumb{position:relative}
+.drop-x{position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:rgba(15,10,8,.78);color:#fff;font:400 20px/1 var(--sans);cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:background .2s,transform .2s}
+.drop-x:hover,.drop-x:focus-visible{background:var(--kumkum);transform:scale(1.08);outline:none}
+.drop-thumb .drop-x{top:-7px;right:-7px;width:24px;height:24px;font-size:17px;border:2px solid #fff}
+.drop-clear{position:absolute;bottom:8px;right:10px;z-index:3;border:0;background:var(--paper);color:var(--kumkum);font:500 .76rem var(--sans);padding:5px 10px;border-radius:14px;cursor:pointer;box-shadow:0 1px 3px rgba(42,30,24,.18)}
+.drop-clear:hover{background:var(--kumkum);color:#fff}
+.drop.multi:has(.drop-clear:not([hidden])) .drop-list{padding-bottom:42px}
 [hidden]{display:none !important}
 
 /* gallery grid */
@@ -318,3 +326,29 @@ dialog.confirm p{color:var(--muted);margin-bottom:24px}
 .kv .yes{color:#2E7D50;font-weight:500}
 .kv .no{color:var(--muted)}
 @media (max-width:980px){.inbox.regs a{grid-template-columns:40px 1fr auto}.inbox.regs .what{grid-column:2/4;grid-row:2}.inbox.regs time{display:none}}
+
+/* ---------- Live preview ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pv{display:flex;flex-direction:column;gap:14px}
+.pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:var(--shadow)}
+.pv-page select{font:inherit;font-size:.88rem;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 32px 8px 12px;min-width:220px;max-width:100%;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239E7B3F' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.pv-page select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.2)}
+.pv-devices{display:inline-flex;background:var(--sand);border-radius:9px;padding:3px;gap:2px}
+.pv-devices button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 12px;border-radius:7px;cursor:pointer;transition:background .2s,color .2s}
+.pv-devices button svg{width:16px;height:16px}
+.pv-devices button:hover{color:var(--text)}
+.pv-devices button.on{background:var(--paper);color:var(--oxblood);box-shadow:0 1px 3px rgba(42,30,24,.14)}
+.pv-status{margin-left:auto;font-size:.8rem;color:var(--muted);padding:4px 10px;border-radius:20px;transition:background .3s,color .3s}
+.pv-status.flash-in{background:rgba(47,122,79,.12);color:var(--ok)}
+.pv-stage{position:relative;height:calc(100vh - 250px);min-height:460px;overflow:hidden;border-radius:var(--r);background:#1A110D radial-gradient(circle at 50% 0,#2A1C15,#120B08 70%);border:1px solid var(--ink-3);padding:0}
+.pv-device{transform-origin:top left;background:#fff;overflow:hidden}
+.pv-device iframe{display:block;width:100%;height:100%;border:0;background:#0F0A08}
+.pv[data-device=tablet] .pv-device,.pv[data-device=phone] .pv-device{border-radius:18px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a2a22}
+.pv[data-device=tablet] .pv-stage,.pv[data-device=phone] .pv-stage{padding-top:14px}
+.pv-tip{margin:0;font-size:.82rem;color:var(--muted)}
+@media (max-width:700px){
+  .pv-devices button span{display:none}
+  .pv-status{margin-left:0;width:100%}
+  .pv-stage{height:calc(100vh - 300px)}
+}

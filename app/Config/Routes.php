@@ -48,6 +48,8 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->post('enquiries/(:num)/toggle', 'Enquiries::toggle/$1');
     $routes->post('enquiries/(:num)/delete', 'Enquiries::delete/$1');
 
+    $routes->get('preview', 'Preview::index');
+
     $routes->get('settings', 'Settings::index');
     $routes->post('settings', 'Settings::save');
 

@@ -47,20 +47,59 @@
   /* ---- Single image preview (poster) ---- */
   $$('[data-preview]').forEach(box => {
     const input = $('input[type=file]', box), img = $('img', box), empty = $('.drop-empty', box);
+    const x = $('.drop-x', box);
+    const original = img.getAttribute('src') || '';
+    const removeBox = $('[name=remove_poster]', box.closest('.card'));
+    const show = (src) => {
+      img.hidden = !src; empty.hidden = !!src; if (src) img.src = src;
+      if (x) x.hidden = !src;
+    };
     input.addEventListener('change', () => {
       const f = input.files[0]; if (!f) return;
-      img.src = URL.createObjectURL(f); img.hidden = false; empty.hidden = true;
+      if (removeBox) removeBox.checked = false;
+      show(URL.createObjectURL(f));
     });
+    x?.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (input.files.length) {          // undo the newly chosen file, back to the saved poster
+        input.value = '';
+        show(removeBox?.checked ? '' : original);
+      } else if (original && removeBox) { // remove the saved poster (applied on Save)
+        removeBox.checked = true; show('');
+      }
+    });
+    removeBox?.addEventListener('change', () => { if (!input.files.length) show(removeBox.checked ? '' : original); });
   });
 
-  /* ---- Multiple image preview (gallery upload) ---- */
+  /* ---- Multiple image preview (gallery upload), each removable ---- */
   $$('[data-preview-multi]').forEach(box => {
     const input = $('input[type=file]', box), list = $('.drop-list', box), empty = $('.drop-empty', box);
-    input.addEventListener('change', () => {
+    const clearAll = $('.drop-clear', box);
+    let files = [];
+    const xBtn = (label, onClick) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'drop-x'; b.title = label; b.setAttribute('aria-label', label); b.textContent = '×';
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); onClick(); });
+      return b;
+    };
+    function render() {
+      $$('img', list).forEach(i => URL.revokeObjectURL(i.src));
       list.innerHTML = '';
-      [...input.files].forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); list.append(i); });
-      list.hidden = !input.files.length; empty.hidden = !!input.files.length;
-    });
+      files.forEach((f, n) => {
+        const t = document.createElement('div'); t.className = 'drop-thumb';
+        const i = new Image(); i.src = URL.createObjectURL(f); i.alt = '';
+        t.append(i, xBtn('Remove ' + f.name, () => { files.splice(n, 1); sync(); }));
+        list.append(t);
+      });
+      list.hidden = !files.length; empty.hidden = !!files.length;
+      if (clearAll) clearAll.hidden = files.length < 2;
+    }
+    function sync() {
+      const dt = new DataTransfer(); files.forEach(f => dt.items.add(f));
+      input.files = dt.files; render();
+    }
+    input.addEventListener('change', () => { files = [...input.files]; render(); });
+    clearAll?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); files = []; sync(); });
   });
   $$('.drop').forEach(d => {
     ['dragenter', 'dragover'].forEach(ev => d.addEventListener(ev, () => d.classList.add('over')));
@@ -96,6 +135,7 @@
         const data = await res.json();
         if (data.csrf) { csrfMeta.content = data.csrf; $$(`input[name="${csrfName}"]`).forEach(i => i.value = data.csrf); }
         toast(data.ok ? 'Order saved' : 'Could not save the order');
+        if (data.ok) siteChanged();
       } catch { toast('Could not save the order'); }
     });
   }
@@ -106,5 +146,57 @@
     Object.assign(t.style, { position: 'fixed', right: '24px', bottom: '24px', margin: 0, zIndex: 50, paddingRight: '18px' });
     document.body.append(t);
     setTimeout(() => t.remove(), 2200);
+  }
+
+  /* ---------- Live preview ---------- */
+  // Every successful save tells open preview tabs to reload.
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('mathi-site') : null;
+  function siteChanged() {
+    if (channel) channel.postMessage({ type: 'changed', at: Date.now() });
+    try { localStorage.setItem('mathi-site-changed', String(Date.now())); } catch {}
+  }
+  if (document.body.hasAttribute('data-saved')) siteChanged();
+
+  const pv = $('.pv');
+  if (pv) {
+    const base = pv.dataset.base;
+    const frame = $('#pvFrame'), stage = $('#pvStage'), device = $('#pvDevice');
+    const pageSel = $('#pvPage'), status = $('#pvStatus'), openBtn = $('#pvOpen');
+    let width = +(localStorage.getItem('mathi-pv-width') || 1440);
+
+    const urlFor = path => base + '/' + (path === '/' ? '' : path);
+    // The page inside the frame (same site), e.g. "/gallery?c=Classes"
+    const framePath = () => { try { const l = frame.contentWindow.location; return l.pathname + l.search + l.hash; } catch { return null; } };
+
+    function fit() {
+      const avail = stage.clientWidth - 2;
+      const scale = Math.min(1, avail / width);
+      const h = Math.max(stage.clientHeight - 2, 400);
+      device.style.width = width + 'px';
+      device.style.height = (h / scale) + 'px';
+      device.style.transform = `scale(${scale})`;
+      device.style.marginLeft = Math.max(0, (avail - width * scale) / 2) + 'px';
+      $$('.pv-devices button').forEach(b => b.classList.toggle('on', +b.dataset.w === width));
+      pv.dataset.device = width < 600 ? 'phone' : width < 1000 ? 'tablet' : 'desktop';
+    }
+    function reload(note) {
+      // reload whichever page is showing in the preview
+      try { frame.contentWindow.location.reload(); } catch { frame.src = frame.src; }
+      if (note) { status.textContent = note; status.classList.add('flash-in'); setTimeout(() => status.classList.remove('flash-in'), 1600); }
+    }
+
+    $$('.pv-devices button').forEach(b => b.addEventListener('click', () => {
+      width = +b.dataset.w; localStorage.setItem('mathi-pv-width', width); fit();
+    }));
+    pageSel.addEventListener('change', () => { frame.src = urlFor(pageSel.value); });
+    $('#pvReload').addEventListener('click', () => reload('Refreshed'));
+    frame.addEventListener('load', () => {
+      const path = framePath();
+      if (path) openBtn.href = location.origin + path;
+    });
+    if (channel) channel.addEventListener('message', e => { if (e.data && e.data.type === 'changed') reload('Saved changes shown · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })); });
+    window.addEventListener('storage', e => { if (!channel && e.key === 'mathi-site-changed') reload('Saved changes shown'); });
+    window.addEventListener('resize', fit);
+    fit();
   }
 })();

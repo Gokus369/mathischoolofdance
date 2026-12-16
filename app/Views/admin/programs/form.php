@@ -40,6 +40,7 @@
         <img src="<?= $p['poster'] ? esc(upload_url($p['poster'])) : '' ?>" alt=""<?= $p['poster'] ? '' : ' hidden' ?>>
         <div class="drop-empty"<?= $p['poster'] ? ' hidden' : '' ?>><?= admin_icon('upload') ?><span>Drop an image or <u>browse</u></span><small>JPG, PNG or WebP · up to 15 MB</small></div>
         <input type="file" name="poster" accept="image/jpeg,image/png,image/webp">
+        <button type="button" class="drop-x" title="Remove image" aria-label="Remove image"<?= $p['poster'] ? '' : ' hidden' ?>>×</button>
       </div>
       <?= field_error('poster') ?>
       <?php if ($p['poster']): ?><label class="check"><input type="checkbox" name="remove_poster" value="1"> Remove the current poster</label><?php endif ?>

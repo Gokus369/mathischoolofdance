@@ -6,6 +6,7 @@ $nav = [
     ['admin/registrations', 'Registrations', 'clipboard', 'admin/registrations*'],
     ['admin/enquiries', 'Enquiries', 'mail', 'admin/enquiries*'],
     ['admin/settings', 'Site settings', 'settings', 'admin/settings*'],
+    ['admin/preview', 'Live preview', 'eye', 'admin/preview*'],
 ];
 $flash = session('flash');
 ?><!DOCTYPE html>
@@ -23,7 +24,7 @@ $flash = session('flash');
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/admin.css') ?>">
 </head>
-<body>
+<body<?= ($flash[0] ?? '') === 'ok' ? ' data-saved' : '' ?><?= url_is('admin/preview*') ? ' class="is-preview"' : '' ?>>
 <div class="shell">
   <aside class="side" id="side">
     <a href="<?= site_url('admin') ?>" class="side-brand"><b>Mathi</b><small>Studio admin</small></a>
