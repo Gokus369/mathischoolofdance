@@ -131,9 +131,54 @@
       <div class="reveal d3 mt-7 text-[.78rem] uppercase tracking-[.35em] text-gold">Founder · <?= esc(setting('school_name')) ?><?php if (setting('founder_instagram')): ?> &amp; <a href="<?= esc(setting('founder_instagram')) ?>" target="_blank" rel="noopener" class="border-b">Sirène Dansante</a><?php endif ?></div>
       <p class="lead reveal d3">Mathi brings classical technique, musicality and abhinaya together with a love of performance. Students take part in stage shows, productions and community events throughout the year.</p>
     </div>
-    <div class="frame-img reveal parallax" data-speed="0.08"><img src="<?= frame_url('desktop', 200) ?>" alt="Dancer performing in a temple mandapam" loading="lazy"></div>
+    <div class="relative mb-[8%] md:mb-0">
+      <div class="frame-img reveal parallax" data-speed="0.08"><img src="<?= base_url('assets/img/founder/founder-01.jpg') ?>" alt="The founder of Mathi in an orange Bharatanatyam costume" loading="lazy" class="object-[50%_25%]"></div>
+      <div class="frame-img reveal d2 absolute! -bottom-[8%] -left-[4%] w-[40%] shadow-[0_30px_60px_rgba(0,0,0,.6)] md:-left-[10%]"><img src="<?= base_url('assets/img/founder/founder-03.jpg') ?>" alt="The founder in a cream and pink costume" loading="lazy" class="object-[50%_20%]"></div>
+    </div>
+  </div>
+
+  <?php $moments = [
+      ['founder-02', 'Dancing under the arch'],
+      ['founder-05', 'Mudra'],
+      ['founder-04', 'At the Geethanjali festival'],
+      ['founder-06', 'In the garden'],
+  ]; ?>
+  <div class="wrap mt-[clamp(70px,9vw,120px)]">
+    <div class="label reveal">Moments with the founder</div>
+    <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" data-lightbox>
+      <?php foreach ($moments as $i => [$f, $cap]): ?>
+        <figure class="g reveal d<?= $i % 3 ?> group relative aspect-[4/5] cursor-zoom-in overflow-hidden" data-cap="<?= esc($cap) ?>" data-full="<?= base_url("assets/img/founder/$f.jpg") ?>">
+          <img class="size-full object-cover object-[50%_25%] saturate-[.9] transition duration-[1200ms] ease-silk group-hover:scale-[1.06] group-hover:saturate-[1.1]" src="<?= base_url("assets/img/founder/$f.jpg") ?>" alt="<?= esc($cap) ?>" loading="lazy">
+        </figure>
+      <?php endforeach ?>
+    </div>
   </div>
 </section>
+
+<!-- ================= WATCH (performance video) ================= -->
+<section class="relative isolate overflow-hidden bg-night" id="watch">
+  <video class="absolute inset-0 -z-20 size-full object-cover" src="<?= base_url('media/mathi-loop.mp4') ?>" poster="<?= base_url('media/mathi-loop.jpg') ?>" autoplay muted loop playsinline preload="metadata" aria-hidden="true" data-loop></video>
+  <div class="absolute inset-0 -z-10 bg-linear-to-b from-night/85 via-night/35 to-night/90"></div>
+  <div class="wrap flex min-h-[min(82vh,760px)] flex-col items-center justify-center py-[clamp(90px,12vw,150px)] text-center">
+    <div class="label reveal justify-center">On Stage</div>
+    <h2 class="title reveal d1">Watch the founder <em>perform</em></h2>
+    <p class="lead reveal d2 mx-auto">A complete Bharatanatyam solo, filmed live on the Mathi stage.</p>
+    <button type="button" class="reveal d3 group mt-10 flex items-center gap-5 text-left" data-video="<?= base_url('media/mathi-performance.mp4') ?>" data-poster="<?= base_url('media/mathi-performance.jpg') ?>" aria-label="Play the full performance video, 9 minutes">
+      <span class="flex size-[84px] items-center justify-center rounded-full border border-gold/60 bg-night/40 text-gold-soft backdrop-blur-sm transition duration-500 ease-silk group-hover:scale-110 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+        <svg viewBox="0 0 24 24" class="ml-1 size-7" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </span>
+      <span class="flex flex-col gap-1.5">
+        <span class="text-[.78rem] uppercase tracking-[.35em] text-gold">Play performance</span>
+        <span class="text-[.85rem] text-cream/60">9 minutes · sound on</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<div id="vmodal" class="fixed inset-0 z-[95] flex items-center justify-center bg-night/95 p-[4vw]" role="dialog" aria-modal="true" aria-label="Performance video">
+  <button type="button" class="vm-close lb-btn top-[22px] right-[22px]" aria-label="Close video">×</button>
+  <video controls playsinline preload="none" class="aspect-video max-h-[82vh] w-full max-w-[1200px] bg-black shadow-[0_40px_80px_rgba(0,0,0,.7)]"></video>
+</div>
 
 <!-- ================= COURSES ================= -->
 <?php $courses = [

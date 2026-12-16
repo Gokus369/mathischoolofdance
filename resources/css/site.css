@@ -267,6 +267,10 @@
   #lightbox img { max-height: 82vh; max-width: 100%; box-shadow: 0 40px 80px rgba(0, 0, 0, .7); transform: scale(.94); transition: transform .5s }
   #lightbox.open img { transform: none }
   #lightbox.single .lb-nav { display: none }
+  #vmodal { opacity: 0; visibility: hidden; transition: .45s }
+  #vmodal.open { opacity: 1; visibility: visible }
+  #vmodal video { transform: scale(.95); transition: transform .45s }
+  #vmodal.open video { transform: none }
   .lb-btn { @apply absolute flex size-[52px] cursor-pointer items-center justify-center rounded-full border border-gold/20 font-serif text-[1.8rem] leading-none text-gold-soft transition duration-300 hover:border-gold hover:bg-gold hover:text-ink }
 
   /* ---------- Floating WhatsApp button ---------- */

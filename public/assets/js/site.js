@@ -290,6 +290,38 @@ const nav = document.getElementById('nav');
     if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
   });
 
+  /* ---- Performance video: silent background loop + full video in a viewer ---- */
+  const loop = document.querySelector('[data-loop]');
+  if (loop) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { loop.removeAttribute('autoplay'); loop.setAttribute('data-still', ''); loop.pause(); }
+    else if ('IntersectionObserver' in window) {
+      // only play while it's on screen (saves battery and data)
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause(); }).observe(loop);
+    }
+  }
+  const vm = document.getElementById('vmodal');
+  if (vm) {
+    const v = vm.querySelector('video'), closeBtn = vm.querySelector('.vm-close');
+    let opener = null;
+    const openVideo = btn => {
+      opener = btn;
+      if (v.getAttribute('src') !== btn.dataset.video) { v.src = btn.dataset.video; v.poster = btn.dataset.poster || ''; }
+      vm.classList.add('open'); document.body.style.overflow = 'hidden';
+      if (loop) loop.pause();
+      v.play().catch(() => {});
+      closeBtn.focus();
+    };
+    const closeVideo = () => {
+      if (!vm.classList.contains('open')) return;
+      v.pause(); vm.classList.remove('open'); document.body.style.overflow = '';
+      if (loop && !loop.hasAttribute('data-still')) loop.play().catch(() => {});
+      if (opener) opener.focus();
+    };
+    document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => openVideo(b)));
+    vm.addEventListener('click', e => { if (e.target === vm || e.target.closest('.vm-close')) closeVideo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+  }
+
   /* ---- Scroll to the enquiry form after a submit ---- */
   if (location.hash === '#enquire') {
     const t = document.getElementById('enquire');

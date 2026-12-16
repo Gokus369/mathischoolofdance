@@ -37,7 +37,8 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
 <?php endif ?>
 <link rel="canonical" href="<?= esc($canon) ?>">
 <meta name="theme-color" content="#0F0A08">
-<link rel="icon" href="<?= base_url('icon-192.png') ?>" type="image/png">
+<link rel="icon" href="<?= base_url('assets/img/brand/favicon-32.png') ?>" sizes="32x32" type="image/png">
+<link rel="icon" href="<?= base_url('icon-192.png') ?>" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="<?= base_url('icon-192.png') ?>">
 <meta property="og:site_name" content="<?= esc($school) ?>">
 <meta property="og:locale" content="en_GB">
@@ -67,18 +68,19 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
 
 <?php if ($isHome): ?>
 <div id="loader">
-  <div class="font-serif text-[clamp(2rem,5vw,3.2rem)] font-normal tracking-[.18em] text-gold-soft">MATHI</div>
+  <img src="<?= base_url('assets/img/brand/logo-gold.png') ?>" alt="Mathi" width="605" height="801" class="h-auto w-[clamp(92px,12vw,128px)]">
   <div class="relative h-px w-[min(260px,60vw)] overflow-hidden bg-gold/20"><i id="loadBar"></i></div>
   <div class="text-[.72rem] tracking-[.4em] text-cream/50" id="loadPct">PREPARING THE STAGE · 0%</div>
 </div>
 <?php endif ?>
 
 <?php
-$brand = '<b class="font-serif text-[1.65rem] font-medium tracking-[.12em] text-gold-soft">Mathi</b><small class="mt-[5px] text-[.6rem] uppercase tracking-[.45em] text-cream/60">School of Dance</small>';
+$logo  = base_url('assets/img/brand/logo-gold.png');
+$brand = static fn (string $h = 'h-[50px]') => '<img src="' . $logo . '" alt="" width="605" height="801" class="' . $h . ' w-auto shrink-0"><span class="flex flex-col leading-none"><b class="font-serif text-[1.65rem] font-medium tracking-[.12em] text-gold-soft">Mathi</b><small class="mt-[5px] text-[.6rem] uppercase tracking-[.45em] text-cream/60">School of Dance</small></span>';
 $navLink = static fn (bool $cur) => 'nav-link' . ($cur ? ' cur' : '');
 ?>
 <nav id="nav" class="fixed inset-x-0 top-0 z-50 flex items-center justify-between<?= $isHome ? '' : ' solid' ?>">
-  <a href="<?= site_url('/') ?>" class="flex flex-col leading-none" aria-label="<?= esc($school) ?> home"><?= $brand ?></a>
+  <a href="<?= site_url('/') ?>" class="flex items-center gap-3" aria-label="<?= esc($school) ?> home"><?= $brand() ?></a>
   <button class="burger relative z-[2] hidden h-5 w-[30px] cursor-pointer max-md:block" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links flex items-center gap-[clamp(18px,2.6vw,38px)]">
     <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#about">About</a></li>
@@ -98,7 +100,7 @@ $navLink = static fn (bool $cur) => 'nav-link' . ($cur ? ' cur' : '');
   <div class="wrap">
     <div class="grid grid-cols-1 gap-[50px] text-[.9rem] text-cream/60 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
-        <a href="<?= site_url('/') ?>" class="flex flex-col leading-none"><?= $brand ?></a>
+        <a href="<?= site_url('/') ?>" class="flex items-center gap-4" aria-label="<?= esc($school) ?> home"><?= $brand('h-[78px]') ?></a>
         <p class="mt-[22px] max-w-[34ch]"><?= esc(setting('alt_name')) ?>: Bharatanatyam, Mohiniyattam, Semi-classical &amp; Bollywood in the UK.</p>
         <div class="mt-6 flex gap-3 text-cream">
           <a href="<?= esc(wa_link()) ?>" class="flex size-[42px] items-center justify-center rounded-full border border-gold/40 transition duration-400 hover:border-wa hover:bg-wa hover:text-white [&_svg]:size-[17px]" target="_blank" rel="noopener" aria-label="WhatsApp"><?= wa_icon() ?></a>

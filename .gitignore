@@ -2,6 +2,12 @@
 Dancer_4K/
 Dancer_4K mobile/
 *.mp4
+# the short home-page loop is small enough to ship; the full performance (~42 MB) is uploaded separately
+!/public/media/mathi-loop.mp4
+# original photos, logo and video from the school
+/dance class founder/
+/dance video/
+/logo/
 
 # CodeIgniter
 .env
