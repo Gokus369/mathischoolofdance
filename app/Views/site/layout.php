@@ -23,6 +23,7 @@ $org = [
     'email'         => setting('email') ?: null,
     'address'       => array_filter(['@type' => 'PostalAddress', 'streetAddress' => setting('address') ?: null, 'addressCountry' => 'GB']),
     'areaServed'    => setting('location'),
+    'founder'       => ['@type' => 'Person', 'name' => 'Nandini', 'jobTitle' => 'Founder and dance teacher'],
     'sameAs'        => array_values(array_filter([$ig, setting('founder_instagram')])),
 ];
 $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);

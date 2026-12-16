@@ -13,9 +13,8 @@
     </div>
     <div class="shade" id="shade"></div>
     <div class="hero-title" id="heroTitle">
-      <svg viewBox="0 0 140 40" fill="none" stroke="#E6CF9C" stroke-width="1.2" aria-hidden="true"><path d="M0 20h46M94 20h46"/><path d="M70 4l16 16-16 16-16-16z"/><path d="M70 12l8 8-8 8-8-8z" fill="#C9A45C"/><circle cx="50" cy="20" r="2.5" fill="#E6CF9C"/><circle cx="90" cy="20" r="2.5" fill="#E6CF9C"/></svg>
+      <h1 class="hero-logo"><img src="<?= base_url('assets/img/brand/logo-gold.png') ?>" alt="<?= esc(setting('school_name')) ?>" width="605" height="801" fetchpriority="high"></h1>
       <div class="eyebrow">School of Dance · UK</div>
-      <h1 class="big gold-type"><span class="sr-only"><?= esc(setting('school_name')) ?> — </span>Mathi</h1>
       <?php $tl = explode(' ', setting('tagline', 'The art of Bharatanatyam')); $last = array_pop($tl); ?>
       <div class="mid"><?= esc(implode(' ', $tl)) ?> <em><?= esc($last) ?></em></div>
       <div class="mt-[34px] flex flex-col items-center gap-2.5 text-[.62rem] uppercase tracking-[.4em] text-cream/75"><span>Scroll to begin</span><i class="drip-line h-10"></i></div>
@@ -125,26 +124,26 @@
   <span id="founder" class="anchor"></span>
   <div class="wrap grid items-center gap-[clamp(40px,7vw,110px)] md:grid-cols-2">
     <div>
-      <div class="label reveal">The Founder</div>
+      <div class="label reveal">Meet the founder · Nandini</div>
       <h2 class="title reveal d1">Rooted in <em>tradition</em>, made for the stage</h2>
       <blockquote class="reveal d2 mt-[30px] border-l border-gold pl-7 font-serif text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.3] italic">Anyone can dance. Every class is about finding the rhythm that already lives inside each student.</blockquote>
-      <div class="reveal d3 mt-7 text-[.78rem] uppercase tracking-[.35em] text-gold">Founder · <?= esc(setting('school_name')) ?><?php if (setting('founder_instagram')): ?> &amp; <a href="<?= esc(setting('founder_instagram')) ?>" target="_blank" rel="noopener" class="border-b">Sirène Dansante</a><?php endif ?></div>
+      <div class="reveal d3 mt-7 text-[.78rem] uppercase tracking-[.35em] text-gold">Nandini · Founder, <?= esc(setting('school_name')) ?><?php if (setting('founder_instagram')): ?> &amp; <a href="<?= esc(setting('founder_instagram')) ?>" target="_blank" rel="noopener" class="border-b">Sirène Dansante</a><?php endif ?></div>
       <p class="lead reveal d3">Mathi brings classical technique, musicality and abhinaya together with a love of performance. Students take part in stage shows, productions and community events throughout the year.</p>
     </div>
     <div class="relative mb-[8%] md:mb-0">
-      <div class="frame-img reveal parallax" data-speed="0.08"><img src="<?= base_url('assets/img/founder/founder-01.jpg') ?>" alt="The founder of Mathi in an orange Bharatanatyam costume" loading="lazy" class="object-[50%_25%]"></div>
-      <div class="frame-img reveal d2 absolute! -bottom-[8%] -left-[4%] w-[40%] shadow-[0_30px_60px_rgba(0,0,0,.6)] md:-left-[10%]"><img src="<?= base_url('assets/img/founder/founder-03.jpg') ?>" alt="The founder in a cream and pink costume" loading="lazy" class="object-[50%_20%]"></div>
+      <div class="frame-img reveal parallax" data-speed="0.08"><img src="<?= base_url('assets/img/founder/founder-05.jpg') ?>" alt="Nandini, founder of Mathi, in an orange Bharatanatyam costume" loading="lazy" class="object-[42%_center]"></div>
+      <div class="frame-img reveal d2 absolute! -bottom-[8%] -left-[4%] w-[40%] shadow-[0_30px_60px_rgba(0,0,0,.6)] md:-left-[10%]"><img src="<?= base_url('assets/img/founder/founder-03.jpg') ?>" alt="Nandini in a cream and pink costume" loading="lazy" class="object-[50%_20%]"></div>
     </div>
   </div>
 
   <?php $moments = [
-      ['founder-02', 'Dancing under the arch'],
-      ['founder-05', 'Mudra'],
-      ['founder-04', 'At the Geethanjali festival'],
-      ['founder-06', 'In the garden'],
+      ['founder-02', 'Nandini dancing under the arch'],
+      ['founder-07', 'Nandini in white and gold'],
+      ['founder-04', 'Nandini at the Geethanjali festival'],
+      ['founder-06', 'Nandini in the garden'],
   ]; ?>
   <div class="wrap mt-[clamp(70px,9vw,120px)]">
-    <div class="label reveal">Moments with the founder</div>
+    <div class="label reveal">Moments with Nandini</div>
     <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" data-lightbox>
       <?php foreach ($moments as $i => [$f, $cap]): ?>
         <figure class="g reveal d<?= $i % 3 ?> group relative aspect-[4/5] cursor-zoom-in overflow-hidden" data-cap="<?= esc($cap) ?>" data-full="<?= base_url("assets/img/founder/$f.jpg") ?>">
@@ -161,7 +160,7 @@
   <div class="absolute inset-0 -z-10 bg-linear-to-b from-night/85 via-night/35 to-night/90"></div>
   <div class="wrap flex min-h-[min(82vh,760px)] flex-col items-center justify-center py-[clamp(90px,12vw,150px)] text-center">
     <div class="label reveal justify-center">On Stage</div>
-    <h2 class="title reveal d1">Watch the founder <em>perform</em></h2>
+    <h2 class="title reveal d1">Watch Nandini <em>perform</em></h2>
     <p class="lead reveal d2 mx-auto">A complete Bharatanatyam solo, filmed live on the Mathi stage.</p>
     <button type="button" class="reveal d3 group mt-10 flex items-center gap-5 text-left" data-video="<?= base_url('media/mathi-performance.mp4') ?>" data-poster="<?= base_url('media/mathi-performance.jpg') ?>" aria-label="Play the full performance video, 9 minutes">
       <span class="flex size-[84px] items-center justify-center rounded-full border border-gold/60 bg-night/40 text-gold-soft backdrop-blur-sm transition duration-500 ease-silk group-hover:scale-110 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
@@ -292,7 +291,7 @@
 <!-- ================= ENQUIRE ================= -->
 <section id="register" class="relative overflow-hidden px-5 py-[clamp(120px,16vw,220px)]">
   <span id="enquire" class="anchor"></span>
-  <div class="parallax absolute inset-x-0 -inset-y-[12%] bg-cover bg-center brightness-[.38] saturate-[.9] after:absolute after:inset-0 after:bg-radial after:from-oxblood/35 after:to-ink/90 after:content-['']" data-speed="0.15" style="background-image:url('<?= frame_url('desktop', 340) ?>')"></div>
+  <div class="parallax absolute inset-x-0 -inset-y-[12%] bg-cover bg-center brightness-[.38] saturate-[.9] after:absolute after:inset-0 after:bg-radial after:from-oxblood/35 after:to-ink/90 after:content-['']" data-speed="0.15" style="background-image:url('<?= base_url('assets/img/founder/enquire-bg.jpg') ?>')"></div>
   <div class="wrap relative grid items-center gap-[clamp(40px,7vw,100px)] lg:grid-cols-[1fr_minmax(320px,520px)]">
     <div>
       <svg class="motif reveal" viewBox="0 0 120 24" fill="none" stroke="#C9A45C" stroke-width="1" aria-hidden="true"><path d="M0 12h44M76 12h44"/><path d="M60 2l10 10-10 10-10-10z"/><circle cx="60" cy="12" r="3" fill="#C9A45C"/></svg>
