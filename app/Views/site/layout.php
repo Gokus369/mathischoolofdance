@@ -97,42 +97,39 @@ $navLink = static fn (bool $cur) => 'nav-link' . ($cur ? ' cur' : '');
 <?= $this->renderSection('content') ?>
 </main>
 
-<footer id="contact" class="border-t border-gold/15 bg-night px-[clamp(20px,6vw,90px)] pt-[90px] pb-[34px]">
+<?php
+$fig   = setting('founder_instagram');
+$round = 'grid size-10 place-items-center rounded-full bg-cream/[.06] text-cream/80 transition duration-300 hover:bg-gold hover:text-ink [&_svg]:size-[17px]';
+?>
+<footer id="contact" class="border-t border-cream/[.06] bg-night px-[clamp(20px,6vw,90px)] pt-[clamp(44px,6vw,64px)] pb-8">
   <div class="wrap">
-    <div class="grid grid-cols-1 gap-[50px] text-[.9rem] text-cream/60 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-      <div>
-        <a href="<?= site_url('/') ?>" class="flex items-center gap-4" aria-label="<?= esc($school) ?> home"><?= $brand('h-[78px]') ?></a>
-        <p class="mt-[22px] max-w-[34ch]"><?= esc(setting('alt_name')) ?>: Bharatanatyam, Mohiniyattam, Semi-classical &amp; Bollywood in the UK.</p>
-        <div class="mt-6 flex gap-3 text-cream">
-          <a href="<?= esc(wa_link()) ?>" class="flex size-[42px] items-center justify-center rounded-full border border-gold/40 transition duration-400 hover:border-wa hover:bg-wa hover:text-white [&_svg]:size-[17px]" target="_blank" rel="noopener" aria-label="WhatsApp"><?= wa_icon() ?></a>
-          <?php if ($ig): ?><a href="<?= esc($ig) ?>" class="flex size-[42px] items-center justify-center rounded-full border border-gold/40 transition duration-400 hover:bg-gold hover:text-ink [&_svg]:size-[17px]" target="_blank" rel="noopener" aria-label="Instagram"><?= ig_icon() ?></a><?php endif ?>
-        </div>
-      </div>
-      <div>
-        <h5 class="mb-5 text-[.7rem] font-normal uppercase tracking-[.35em] text-gold">Find us</h5>
-        <p class="[&_a:hover]:text-gold-soft">
-          <?= setting('address') ? nl2br(esc(setting('address'))) . '<br>' : '' ?><?= esc(setting('location')) ?><br><br>
-          <?php if ($ig): ?><a href="<?= esc($ig) ?>" target="_blank" rel="noopener">@<?= esc(trim((string) parse_url($ig, PHP_URL_PATH), '/')) ?></a><br><?php endif ?>
-          <?php if (setting('phone_display')): ?><a href="<?= esc(wa_link()) ?>" target="_blank" rel="noopener"><?= esc(setting('phone_display')) ?></a><br><?php endif ?>
-          <?php if (setting('email')): ?><a href="mailto:<?= esc(setting('email')) ?>"><?= esc(setting('email')) ?></a><?php endif ?>
-        </p>
-      </div>
-      <div>
-        <h5 class="mb-5 text-[.7rem] font-normal uppercase tracking-[.35em] text-gold">Classes</h5>
-        <p>Bharatanatyam<br>Mohiniyattam<br>Semi-classical<br>Bollywood<br>Workshops &amp; Choreography</p>
-      </div>
-      <div>
-        <h5 class="mb-5 text-[.7rem] font-normal uppercase tracking-[.35em] text-gold">Explore</h5>
-        <ul class="space-y-[9px] [&_a:hover]:text-gold-soft">
-          <li><a href="<?= $h ?>#about">About Mathi</a></li>
-          <li><a href="<?= site_url('programs') ?>">Upcoming programs</a></li>
-          <li><a href="<?= site_url('programs?show=previous') ?>">Previous programs</a></li>
+    <div class="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+      <a href="<?= site_url('/') ?>" class="flex items-center gap-3 self-start lg:self-auto" aria-label="<?= esc($school) ?> home"><?= $brand('h-[52px]') ?></a>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[.95rem] text-cream/65 [&_a]:transition-colors [&_a:hover]:text-cream">
+          <li><a href="<?= $h ?>#about">About</a></li>
+          <li><a href="<?= $h ?>#courses">Classes</a></li>
+          <li><a href="<?= site_url('programs') ?>">Programs</a></li>
           <li><a href="<?= site_url('gallery') ?>">Gallery</a></li>
+          <li><a href="<?= $h ?>#reviews">Reviews</a></li>
           <li><a href="<?= site_url('register') ?>">Join a class</a></li>
         </ul>
+      </nav>
+      <div class="flex gap-2.5">
+        <a href="<?= esc(wa_link()) ?>" class="<?= $round ?> hover:bg-wa hover:text-white" target="_blank" rel="noopener" aria-label="WhatsApp"><?= wa_icon() ?></a>
+        <?php if ($ig): ?><a href="<?= esc($ig) ?>" class="<?= $round ?>" target="_blank" rel="noopener" aria-label="Instagram: <?= esc(trim((string) parse_url($ig, PHP_URL_PATH), '/')) ?>"><?= ig_icon() ?></a><?php endif ?>
+        <?php if ($fig): ?><a href="<?= esc($fig) ?>" class="<?= $round ?>" target="_blank" rel="noopener" aria-label="Nandini's Instagram: <?= esc(trim((string) parse_url($fig, PHP_URL_PATH), '/')) ?>" title="Nandini on Instagram"><?= ig_icon() ?></a><?php endif ?>
+        <?php if (setting('email')): ?><a href="mailto:<?= esc(setting('email')) ?>" class="<?= $round ?>" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><?php endif ?>
       </div>
     </div>
-    <div class="mt-[70px] flex flex-wrap justify-between gap-3 border-t border-gold/10 pt-[26px] text-[.75rem] tracking-[.06em] text-cream/40"><span>© <?= date('Y') ?> <?= esc($school) ?>. All rights reserved.</span><span>Bhava · Raga · Tala</span></div>
+    <div class="mt-9 flex flex-col gap-3 border-t border-cream/[.08] pt-6 text-[.8rem] text-cream/40 lg:flex-row lg:justify-between">
+      <span>© <?= date('Y') ?> <?= esc($school) ?>. All rights reserved.</span>
+      <span class="flex flex-wrap gap-x-4 gap-y-1 [&_a]:transition-colors [&_a:hover]:text-cream/80">
+        <?php if (setting('location')): ?><span><?= esc(setting('location')) ?></span><?php endif ?>
+        <?php if (setting('phone_display')): ?><a href="<?= esc(wa_link()) ?>" target="_blank" rel="noopener"><?= esc(setting('phone_display')) ?></a><?php endif ?>
+        <?php if (setting('email')): ?><a href="mailto:<?= esc(setting('email')) ?>"><?= esc(setting('email')) ?></a><?php endif ?>
+      </span>
+    </div>
   </div>
 </footer>
 

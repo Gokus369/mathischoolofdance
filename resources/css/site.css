@@ -221,6 +221,43 @@
     .steps::before { content: ""; @apply absolute inset-x-0 top-[9px] h-px bg-gold/30 }
   }
 
+  /* scroll films further down the page (album): sticky canvas driven by site.js, edges fade into the page */
+  .duet { position: relative; height: 320vh; background: var(--color-ink) }
+  .duet-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
+  .duet-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100% }
+  .duet-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, var(--color-ink) 0%, rgba(15, 10, 8, 0) 18%, rgba(15, 10, 8, 0) 78%, var(--color-ink) 100%),
+                linear-gradient(90deg, rgba(15, 10, 8, .88) 0%, rgba(15, 10, 8, .55) 30%, rgba(15, 10, 8, 0) 55%) }
+  .duet-text { position: absolute; z-index: 2; left: max(clamp(20px, 6vw, 90px), calc((100% - 1240px) / 2)); top: 50%; translate: 0 -50%; max-width: min(440px, 40vw) }
+  .duet-text .title { font-size: clamp(2.4rem, 4.6vw, 4.2rem) }
+  .duet-caps { position: relative; min-height: 7.5em; margin-top: 22px }
+  .duet-cap { position: absolute; inset: 0 0 auto; font-size: clamp(.98rem, 1.2vw, 1.1rem); line-height: 1.7; color: rgba(247, 241, 230, .86); opacity: 0; translate: 0 14px; transition: opacity .6s, translate .6s }
+  .duet-cap.on { opacity: 1; translate: 0 0 }
+  .duet-prog { position: absolute; bottom: 0; left: 0; z-index: 2; width: 100%; height: 2px; background: rgba(201, 164, 92, .1) }
+  .duet-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--color-maroon), var(--color-gold)); transform-origin: left; transform: scaleX(0) }
+  @media (max-width: 820px) {
+    .duet { height: 260vh }
+  }
+  /* phones: text on top, the stage below it at full width */
+  @media (max-aspect-ratio: 7/10) {
+    .duet-shade { background: linear-gradient(to bottom, var(--color-ink) 0%, var(--color-ink) 30%, rgba(15, 10, 8, 0) 40%, rgba(15, 10, 8, 0) 82%, var(--color-ink) 97%) }
+    .duet-text { left: 22px; right: 22px; top: 86px; translate: none; max-width: none }
+    .duet-caps { min-height: 6.4em; margin-top: 14px }
+  }
+  /* third scroll animation (photo album): text on the right; on phones, below the face */
+  .film-album { height: 300vh }
+  .film-album .duet-text { left: auto; right: max(clamp(20px, 6vw, 90px), calc((100% - 1240px) / 2)) }
+  .film-album .duet-shade { background: linear-gradient(to bottom, var(--color-ink) 0%, rgba(15, 10, 8, 0) 16%, rgba(15, 10, 8, 0) 80%, var(--color-ink) 100%),
+                linear-gradient(270deg, rgba(15, 10, 8, .9) 0%, rgba(15, 10, 8, .55) 30%, rgba(15, 10, 8, 0) 52%) }
+  @media (max-width: 820px) { .film-album { height: 240vh } }
+  @media (max-aspect-ratio: 7/10) {
+    .film-album .duet-shade { background: linear-gradient(to bottom, var(--color-ink) 0%, rgba(15, 10, 8, 0) 12%, rgba(15, 10, 8, 0) 88%, var(--color-ink) 100%) }
+    .film-album .duet-text { left: 22px; right: 22px; top: auto; bottom: 34px; transition: opacity .6s, translate .6s }
+    .film-album .duet-text::before { content: ""; position: absolute; z-index: -1; inset: -110px -22px -34px; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(15, 10, 8, 0), rgba(15, 10, 8, .88) 38%, var(--color-ink)) }
+    /* the closing close-up: let her smile be seen */
+    .film-album.end .duet-text { opacity: 0; translate: 0 24px; pointer-events: none }
+  }
   /* class cards open a dialog with the style's overview and history */
   .course-modal { @apply m-auto max-h-[calc(100dvh-24px)] w-[min(760px,calc(100%-24px))] overflow-y-auto overscroll-contain rounded-[22px] bg-paper p-0 text-ink shadow-[0_40px_100px_-30px_#000] backdrop:bg-night/80 backdrop:backdrop-blur-sm;
     opacity: 0; translate: 0 16px; transition: opacity .3s, translate .3s, overlay .3s allow-discrete, display .3s allow-discrete }

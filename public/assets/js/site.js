@@ -313,6 +313,89 @@ const nav = document.getElementById('nav');
     if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
   });
 
+  /* ---- Scroll films further down the page (the photo album): frames load only as the section approaches,
+         coarse frames first, then the gaps are filled. Scrolling scrubs through them. ---- */
+  document.querySelectorAll('[data-film]').forEach(sec => {
+    const COUNT = +sec.dataset.count, BASE = sec.dataset.film.replace(/\/$/, ''), VER = '?v=' + (sec.dataset.v || 1);
+    const stage = sec.querySelector('.duet-stage'), canvas = stage.querySelector('canvas'), ctx = canvas.getContext('2d');
+    const caps = [...sec.querySelectorAll('.duet-cap')], bar = sec.querySelector('.duet-prog i');
+    const EXT = sec.dataset.ext || 'jpg', HAS = (sec.dataset.sets || 'desktop,tablet').split(','), PHONE = HAS.includes('mobile');
+    // landscape screens use the wide frames, portrait screens the 3:4 frames, phones the tall frames when the film has them
+    const pick = () => (innerHeight <= innerWidth * 1.05 ? 'desktop' : (!PHONE || innerWidth / innerHeight > 0.66 ? 'tablet' : 'mobile'));
+    // without tall frames, phones show the whole 3:4 frame at full width below the text
+    const narrow = () => !PHONE && stage.clientWidth / stage.clientHeight < 0.7;
+    const sets = {};
+    let set = pick(), started = false, cur = -1, target = 0, shown = -1, raf = 0;
+
+    function load(name) {
+      if (sets[name]) return;
+      const S = sets[name] = { imgs: new Array(COUNT), ok: new Uint8Array(COUNT) };
+      const order = [], seen = new Set();
+      [8, 4, 2, 1].forEach(step => { for (let i = 0; i < COUNT; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+      let k = 0;
+      const next = () => {
+        if (k >= order.length) return;
+        const i = order[k++], img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          S.imgs[i] = img; S.ok[i] = 1;
+          if (name === set && Math.abs(i - Math.round(cur)) < 10) { shown = -1; if (!raf) raf = requestAnimationFrame(tick); }   // a closer frame arrived: redraw
+          next();
+        };
+        img.onerror = next;
+        img.src = `${BASE}/${name}/frame_${String(i + 1).padStart(4, '0')}.${EXT}${VER}`;
+      };
+      for (let n = 0; n < 4; n++) next();
+    }
+    function nearest(i) {
+      const ok = sets[set] && sets[set].ok; if (!ok) return -1;
+      for (let d = 0; d < COUNT; d++) { if (i - d >= 0 && ok[i - d]) return i - d; if (i + d < COUNT && ok[i + d]) return i + d; }
+      return -1;
+    }
+    function size() {
+      const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(stage.clientWidth * d), h = Math.round(stage.clientHeight * d);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; shown = -1; }
+      const s = pick(); if (s !== set) { set = s; if (started) load(set); shown = -1; }
+    }
+    function draw(i) {
+      const n = nearest(i); if (n < 0) return;
+      const img = sets[set].imgs[n], cw = canvas.width, ch = canvas.height;
+      if (narrow()) {
+        // phones: the whole stage at full width, in the lower part of the screen below the text
+        const dh = img.naturalHeight * cw / img.naturalWidth;
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, Math.min(ch - dh, ch * 0.64 - dh / 2), cw, dh);
+      } else {
+        const r = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
+      shown = Math.round(i);
+    }
+    const progress = () => { const r = sec.getBoundingClientRect(), total = sec.offsetHeight - stage.clientHeight; return Math.min(1, Math.max(0, -r.top / total)); };
+    function tick() {
+      raf = 0;
+      if (cur < 0) cur = target; else cur += (target - cur) * 0.18;
+      if (Math.abs(target - cur) < 0.05) cur = target;
+      if (Math.round(cur) !== shown) draw(Math.round(cur));
+      if (cur !== target) raf = requestAnimationFrame(tick);
+    }
+    function onScroll() {
+      const p = progress();
+      target = p * (COUNT - 1);
+      bar.style.transform = `scaleX(${p})`;
+      sec.classList.toggle('end', p > 0.86);   // the closing frames (the album's text steps aside on phones)
+      caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.from && (p < +c.dataset.to || +c.dataset.to === 1)));
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    // start loading about one screen before the section arrives
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting && !started) { started = true; load(set); size(); onScroll(); }
+    }, { rootMargin: '120% 0px' }).observe(sec);
+    addEventListener('scroll', () => { if (started) onScroll(); }, { passive: true });
+    addEventListener('resize', () => { if (started) { size(); onScroll(); } });
+  });
+
+
   /* ---- Class cards: open the style's overview and history (the link still works without JS) ---- */
   document.querySelectorAll("[data-course]").forEach(card => {
     const dlg = document.getElementById("course-" + card.dataset.course);

@@ -301,6 +301,24 @@ $pill = 'inline-block whitespace-nowrap rounded-full px-3.5 py-1 text-[.68rem] t
 </section>
 <?php endif ?>
 
+<!-- ================= ALBUM (third scroll animation) ================= -->
+<section id="album" class="duet film-album" data-film="<?= base_url('frames/album') ?>" data-count="240" data-sets="desktop,tablet,mobile" data-ext="webp" data-v="<?= @filemtime(FCPATH . 'frames/album/desktop/frame_0001.webp') ?: 1 ?>">
+  <div class="duet-stage">
+    <canvas role="img" aria-label="Pages of Nandini's photo album turn, showing her Bharatanatyam portraits, and end on a close-up of her smile"></canvas>
+    <div class="duet-shade" aria-hidden="true"></div>
+    <div class="duet-text">
+      <div class="label">Nandini's album</div>
+      <h2 class="title">Turn the <em>pages</em></h2>
+      <div class="duet-caps">
+        <p class="duet-cap" data-from="0" data-to="0.5">Every photograph holds a performance: a glance, a mudra, a moment of abhinaya caught mid-story.</p>
+        <p class="duet-cap" data-from="0.5" data-to="1">Years of practice, costume and stage, and still the same joy in every frame.</p>
+      </div>
+      <a href="<?= site_url('gallery') ?>" class="link-arrow mt-7 inline-block">See the gallery <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="duet-prog" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
 <!-- ================= GALLERY PREVIEW ================= -->
 <?php if ($photos): $cats = array_count_values(array_column($photos, 'category')); ksort($cats); ?>
 <section class="sec overflow-hidden bg-ink" id="gallery">
