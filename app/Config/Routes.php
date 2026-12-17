@@ -10,6 +10,7 @@ $routes->get('programs', 'Programs::index');
 $routes->get('programs/(:segment)', 'Programs::show/$1');
 $routes->get('gallery', 'Gallery::index');
 $routes->post('enquiry', 'Enquiry::submit');
+$routes->post('review', 'Review::submit');
 $routes->get('register', 'Register::index');
 $routes->post('register', 'Register::submit');
 $routes->get('sitemap.xml', 'Seo::sitemap');
@@ -47,6 +48,14 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->get('enquiries/(:num)', 'Enquiries::show/$1');
     $routes->post('enquiries/(:num)/toggle', 'Enquiries::toggle/$1');
     $routes->post('enquiries/(:num)/delete', 'Enquiries::delete/$1');
+
+    $routes->get('reviews', 'Reviews::index');
+    $routes->get('reviews/new', 'Reviews::create');
+    $routes->post('reviews', 'Reviews::store');
+    $routes->get('reviews/(:num)/edit', 'Reviews::edit/$1');
+    $routes->post('reviews/(:num)', 'Reviews::update/$1');
+    $routes->post('reviews/(:num)/toggle', 'Reviews::toggle/$1');
+    $routes->post('reviews/(:num)/delete', 'Reviews::delete/$1');
 
     $routes->get('preview', 'Preview::index');
 

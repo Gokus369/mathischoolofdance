@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Models\EnquiryModel;
 use App\Models\RegistrationModel;
+use App\Models\ReviewModel;
 
 /** Shared bits for every admin screen. */
 abstract class AdminController extends BaseController
@@ -13,6 +14,7 @@ abstract class AdminController extends BaseController
     {
         $data['unread']    = model(EnquiryModel::class)->unreadCount();
         $data['newRegs']   = model(RegistrationModel::class)->newCount();
+        $data['newReviews'] = model(ReviewModel::class)->pendingCount();
         $data['adminName'] = session('admin_name');
 
         return view('admin/' . $view, $data);

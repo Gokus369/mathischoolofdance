@@ -28,9 +28,31 @@ if (! function_exists('wa_link')) {
 }
 
 if (! function_exists('frame_url')) {
+    /**
+     * A still from the scroll animation. $n is a position on a 360-frame timeline, scaled to however
+     * many frames the set really has, so swapping in a shorter or longer video never breaks a picture.
+     * The file date is added so browsers fetch new frames instead of reusing old copies.
+     */
     function frame_url(string $set, int $n): string
     {
-        return base_url(sprintf('frames/%s/frame_%04d.jpg', $set, $n));
+        static $count = [];
+        $dir = FCPATH . 'frames/' . $set;
+        $count[$set] ??= count(glob($dir . '/frame_*.jpg') ?: []);
+        $total = $count[$set] ?: 360;
+        $i     = max(1, min($total, (int) round($n * $total / 360)));
+        $file  = sprintf('frames/%s/frame_%04d.jpg', $set, $i);
+
+        return base_url($file) . '?v=' . frames_version();
+    }
+}
+
+if (! function_exists('frames_version')) {
+    /** One version number for every animation frame: the date of the first desktop frame. */
+    function frames_version(): int
+    {
+        static $v;
+
+        return $v ??= (@filemtime(FCPATH . 'frames/desktop/frame_0001.jpg') ?: 1);
     }
 }
 
@@ -113,6 +135,18 @@ if (! function_exists('field_error')) {
     }
 }
 
+if (! function_exists('review_stars')) {
+    /** Five stars filled to $rating (fractions allowed), with a text equivalent for screen readers. */
+    function review_stars(float $rating, string $class = ''): string
+    {
+        $pct  = max(0, min(100, $rating / 5 * 100));
+        $star = '<path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/>';
+        $row  = str_repeat('<svg viewBox="0 0 24 24" aria-hidden="true">' . $star . '</svg>', 5);
+        $label = rtrim(rtrim(number_format($rating, 1), '0'), '.') . ' out of 5 stars';
+
+        return '<span class="stars ' . $class . '" role="img" aria-label="' . $label . '"><span class="stars-bg">' . $row . '</span><span class="stars-fg" style="width:' . round($pct, 1) . '%">' . $row . '</span></span>';
+    }
+}
 if (! function_exists('admin_icon')) {
     function admin_icon(string $name): string
     {
@@ -138,6 +172,7 @@ if (! function_exists('admin_icon')) {
             'tablet'   => '<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M11 18.5h2"/>',
             'phone'    => '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
             'refresh'  => '<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
+            'star'     => '<path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/>',
             'pin'      => '<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
         ];
 

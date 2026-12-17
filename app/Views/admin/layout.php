@@ -5,6 +5,7 @@ $nav = [
     ['admin/gallery', 'Gallery', 'image', 'admin/gallery*'],
     ['admin/registrations', 'Registrations', 'clipboard', 'admin/registrations*'],
     ['admin/enquiries', 'Enquiries', 'mail', 'admin/enquiries*'],
+    ['admin/reviews', 'Reviews', 'star', 'admin/reviews*'],
     ['admin/settings', 'Site settings', 'settings', 'admin/settings*'],
     ['admin/preview', 'Live preview', 'eye', 'admin/preview*'],
 ];
@@ -30,7 +31,7 @@ $flash = session('flash');
     <a href="<?= site_url('admin') ?>" class="side-brand"><b>Mathi</b><small>Studio admin</small></a>
     <nav class="side-nav">
       <?php foreach ($nav as [$url, $label, $icon, $match]): ?>
-        <a href="<?= site_url($url) ?>" class="<?= url_is($match) ? 'on' : '' ?>"><?= admin_icon($icon) ?><span><?= $label ?></span><?php if ($icon === 'mail' && ($unread ?? 0) > 0): ?><em class="pill"><?= (int) $unread ?></em><?php endif ?><?php if ($icon === 'clipboard' && ($newRegs ?? 0) > 0): ?><em class="pill"><?= (int) $newRegs ?></em><?php endif ?></a>
+        <a href="<?= site_url($url) ?>" class="<?= url_is($match) ? 'on' : '' ?>"><?= admin_icon($icon) ?><span><?= $label ?></span><?php if ($icon === 'mail' && ($unread ?? 0) > 0): ?><em class="pill"><?= (int) $unread ?></em><?php endif ?><?php if ($icon === 'clipboard' && ($newRegs ?? 0) > 0): ?><em class="pill"><?= (int) $newRegs ?></em><?php endif ?><?php if ($icon === 'star' && ($newReviews ?? 0) > 0): ?><em class="pill"><?= (int) $newReviews ?></em><?php endif ?></a>
       <?php endforeach ?>
     </nav>
     <div class="side-foot">

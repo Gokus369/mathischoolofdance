@@ -3,7 +3,7 @@
 <?php $ig = setting('instagram'); ?>
 
 <!-- ================= CINEMATIC SCROLL SEQUENCE ================= -->
-<section id="sequence" data-frames="<?= base_url('frames') ?>">
+<section id="sequence" data-frames="<?= base_url('frames') ?>" data-frames-v="<?= frames_version() ?>">
   <div class="stage" id="top">
     <div class="film" id="film">
       <canvas id="frames" aria-label="A Bharatanatyam dancer performs, from the first step to namaskaram" role="img"></canvas>
@@ -181,11 +181,14 @@
 
 <!-- ================= COURSES ================= -->
 <?php $courses = [
-    ['01', 'Bharatanatyam', 'bharatanatyam', 'Classical training from the first adavu to the complete margam.', ['Adavus &amp; foundations', 'Margam repertoire', 'Stage preparation']],
-    ['02', 'Mohiniyattam', 'mohiniyattam', 'The dance of the enchantress from Kerala, with swaying movement and lyrical grace.', ['Basic steps &amp; chuzhippu', 'Hastas &amp; expression', 'Traditional items']],
-    ['03', 'Semi-classical', 'semi-classical', 'Classical grammar in a freer style, choreographed for the stage and for joy.', ['Stage choreography', 'Group performances', 'Festival programmes']],
-    ['04', 'Bollywood', 'bollywood', 'High-energy, expressive and fun. Film dance for celebrations, events and fitness.', ['Fun choreography', 'Events &amp; weddings', 'Kids &amp; adult groups']],
-]; ?>
+    ['Bharatanatyam', 'bharatanatyam', 'Classical', 'Classical training from the first adavu to the complete margam.', 'A Mathi dancer in a red and green Bharatanatyam costume on stage', 'object-[50%_35%]'],
+    ['Mohiniyattam', 'mohiniyattam', 'From Kerala', 'The dance of the enchantress, with swaying movement and lyrical grace.', 'Nandini in a white and gold costume, holding a graceful pose', 'object-[50%_30%]'],
+    ['Semi-classical', 'semi-classical', 'On stage', 'Classical grammar in a freer style, choreographed for the stage and for joy.', 'Two dancers in orange costumes performing a duet on stage', 'object-center'],
+    ['Bollywood', 'bollywood', 'Fun &amp; fitness', 'High-energy, expressive and fun. Film dance for celebrations, events, weddings and fitness, for kids and adults.', 'Nandini dancing in a bright pink costume on a garden lawn', 'object-[50%_30%]'],
+];
+$arrow = '<span aria-hidden="true" class="absolute top-4 right-4 z-[2] grid size-10 place-items-center rounded-full bg-white/20 text-cream backdrop-blur-md transition duration-300 group-hover:bg-gold group-hover:text-ink">&rarr;</span>';
+$pill = 'inline-block whitespace-nowrap rounded-full px-3.5 py-1 text-[.68rem] tracking-[.12em] uppercase backdrop-blur-md';
+?>
 <section class="sec bg-cream text-ink" id="courses">
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-[30px]">
@@ -195,19 +198,68 @@
       </div>
       <p class="lead reveal d2 max-w-[44ch] text-ink/70">Four dance styles for every age and level, plus workshops and bespoke choreography for events throughout the year.</p>
     </div>
-    <div class="mt-[70px] grid gap-[22px] sm:grid-cols-2 lg:grid-cols-4">
-      <?php foreach ($courses as $i => [$num, $name, $slug, $blurb, $items]): ?>
-        <article class="course reveal<?= $i ? ' d' . $i : '' ?> relative flex flex-col overflow-hidden border border-maroon/15 bg-paper px-7 pt-9 pb-[34px] transition duration-600 ease-silk hover:-translate-y-2.5 hover:shadow-[0_30px_60px_-20px_rgba(140,28,46,.35)]">
-          <div class="num-lining font-serif text-[3.4rem] leading-none font-medium text-maroon/15"><?= $num ?></div>
-          <h3 class="mt-[18px] mb-2.5 font-serif text-[1.75rem] font-medium text-maroon"><?= $name ?></h3>
-          <p class="text-[.92rem] text-ink/70"><?= $blurb ?></p>
-          <ul class="mt-[18px] flex-1 text-[.8rem] tracking-[.06em] text-ink/60"><?php foreach ($items as $it): ?><li><?= $it ?></li><?php endforeach ?></ul>
-          <a class="course-cta mt-[22px] inline-flex items-center gap-2.5 self-start border-b border-maroon/35 pb-1.5 text-[.68rem] uppercase tracking-[.28em] text-maroon transition-all duration-300 hover:gap-4 hover:border-maroon hover:text-maroon-deep" href="<?= site_url('register?class=' . $slug) ?>">Register</a>
-        </article>
+    <div class="mt-[60px] grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[300px_300px]">
+      <?php foreach ($courses as $i => [$name, $slug, $tag, $blurb, $alt, $pos]): $img = base_url('assets/img/courses/' . $slug . '.jpg'); $href = site_url('register?class=' . $slug); ?>
+        <?php if ($i < 3): $big = $i === 0; ?>
+        <a href="<?= $href ?>" data-course="<?= $slug ?>" class="group reveal<?= $i ? ' d' . $i : '' ?> relative isolate block overflow-hidden rounded-[20px] bg-ink shadow-[0_24px_50px_-28px_rgba(58,10,20,.55)] <?= $big ? 'col-span-2 aspect-[4/3.4] sm:aspect-[16/10] lg:row-span-2 lg:aspect-auto' : 'aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto' ?>">
+          <img src="<?= $img ?>" alt="<?= $alt ?>" loading="lazy" class="absolute inset-0 -z-[1] size-full object-cover <?= $pos ?> transition duration-[900ms] ease-silk group-hover:scale-105">
+          <span aria-hidden="true" class="absolute inset-0 -z-[1] bg-linear-to-t from-night/90 via-night/30 to-transparent"></span>
+          <?= $arrow ?>
+          <div class="absolute inset-x-0 bottom-0 <?= $big ? 'p-6 sm:p-8 lg:p-10' : 'p-4 sm:p-6' ?>">
+            <span class="<?= $pill ?> bg-white/20 text-cream"><?= $tag ?></span>
+            <h3 class="mt-3 font-serif font-medium leading-[1.05] text-cream <?= $big ? 'text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem]' : 'text-[1.35rem] sm:text-[1.7rem]' ?>"><?= $name ?></h3>
+            <p class="mt-2 max-w-[40ch] font-serif text-cream/80 italic <?= $big ? 'text-[1.05rem] sm:text-[1.2rem]' : 'hidden text-[.98rem] sm:block' ?>"><?= $blurb ?></p>
+            <span class="sr-only">About <?= $name ?> classes</span>
+          </div>
+        </a>
+        <?php else: ?>
+        <a href="<?= $href ?>" data-course="<?= $slug ?>" class="group reveal d3 relative col-span-2 grid grid-cols-[1.05fr_1fr] overflow-hidden rounded-[20px] bg-[#F4C3CB] shadow-[0_24px_50px_-28px_rgba(58,10,20,.45)] lg:col-start-3 lg:row-start-2">
+          <div class="flex flex-col justify-center p-5 sm:p-7">
+            <span class="<?= $pill ?> self-start bg-white/60 text-maroon"><?= $tag ?></span>
+            <h3 class="mt-3 font-serif text-[1.5rem] font-medium leading-[1.05] text-maroon sm:text-[2rem]"><?= $name ?></h3>
+            <p class="mt-2 font-serif text-[.95rem] text-maroon-deep/75 italic sm:text-[1.05rem]"><?= $blurb ?></p>
+            <span class="mt-4 inline-flex items-center gap-2 self-start text-[.68rem] tracking-[.24em] text-maroon uppercase transition-all duration-300 group-hover:gap-3.5">Discover <span aria-hidden="true">&rarr;</span><span class="sr-only"> <?= $name ?> classes</span></span>
+          </div>
+          <div class="relative min-h-[220px] overflow-hidden rounded-l-[20px]">
+            <img src="<?= $img ?>" alt="<?= $alt ?>" loading="lazy" class="absolute inset-0 size-full object-cover <?= $pos ?> transition duration-[900ms] ease-silk group-hover:scale-105">
+          </div>
+        </a>
+        <?php endif ?>
       <?php endforeach ?>
     </div>
   </div>
 </section>
+
+<?php $info = include APPPATH . 'Views/site/_course_info.php'; ?>
+<?php foreach ($courses as [$name, $slug, $tag, $blurb, $alt, $pos]): if (! isset($info[$slug])) continue; $c = $info[$slug]; ?>
+<dialog class="course-modal" id="course-<?= $slug ?>" aria-labelledby="course-<?= $slug ?>-title">
+  <article class="relative">
+    <button type="button" class="cm-close" data-course-close aria-label="Close">&times;</button>
+    <div class="relative h-[clamp(200px,34vh,320px)] overflow-hidden">
+      <img src="<?= base_url('assets/img/courses/' . $slug . '.jpg') ?>" alt="<?= $alt ?>" loading="lazy" class="size-full object-cover <?= $pos ?>">
+      <span aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-paper via-paper/10 to-transparent"></span>
+    </div>
+    <div class="relative -mt-16 px-[clamp(22px,5vw,48px)] pb-[clamp(26px,5vw,44px)]">
+      <span class="inline-block rounded-full bg-maroon px-3.5 py-1 text-[.66rem] tracking-[.14em] text-cream uppercase"><?= $tag ?></span>
+      <h3 id="course-<?= $slug ?>-title" class="mt-3 font-serif text-[clamp(2.2rem,6vw,3.2rem)] leading-none font-medium text-maroon"><?= $name ?></h3>
+      <dl class="mt-5 grid grid-cols-3 gap-3 border-y border-maroon/10 py-4 text-[.8rem]">
+        <?php foreach ($c['facts'] as $k => $val): ?><div><dt class="text-[.6rem] tracking-[.22em] text-maroon/70 uppercase"><?= $k ?></dt><dd class="mt-1 text-ink/80"><?= esc($val) ?></dd></div><?php endforeach ?>
+      </dl>
+      <h4 class="cm-h">At a glance</h4>
+      <p class="text-[1rem] leading-[1.75] text-ink/80"><?= esc($c['brief']) ?></p>
+      <h4 class="cm-h">History</h4>
+      <div class="space-y-3 text-[.97rem] leading-[1.75] text-ink/75"><?php foreach ($c['history'] as $para): ?><p><?= esc($para) ?></p><?php endforeach ?></div>
+      <h4 class="cm-h">What you'll learn</h4>
+      <ul class="flex flex-wrap gap-2"><?php foreach ($c['learn'] as $it): ?><li class="rounded-full border border-maroon/20 bg-white/60 px-3.5 py-1.5 text-[.82rem] text-maroon"><?= esc($it) ?></li><?php endforeach ?></ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="<?= site_url('register?class=' . $slug) ?>" class="btn border-maroon bg-maroon text-cream hover:bg-maroon-deep hover:text-cream">Register for <?= $name ?></a>
+        <a href="<?= esc(wa_link('I would like to know more about ' . strip_tags($name) . ' classes.')) ?>" target="_blank" rel="noopener" class="btn border-maroon/40 text-maroon hover:bg-maroon/5 hover:text-maroon"><?= wa_icon() ?> Ask on WhatsApp</a>
+      </div>
+    </div>
+  </article>
+</dialog>
+<?php endforeach ?>
+
 
 <!-- ================= MARGAM ================= -->
 <section class="sec bg-linear-to-b from-ink-2 to-ink" id="journey">
@@ -250,8 +302,8 @@
 <?php endif ?>
 
 <!-- ================= GALLERY PREVIEW ================= -->
-<?php if ($photos): ?>
-<section class="sec bg-ink" id="gallery">
+<?php if ($photos): $cats = array_count_values(array_column($photos, 'category')); ksort($cats); ?>
+<section class="sec overflow-hidden bg-ink" id="gallery">
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-[30px]">
       <div>
@@ -260,10 +312,34 @@
       </div>
       <a href="<?= site_url('gallery') ?>" class="link-arrow reveal d2">Full gallery <span aria-hidden="true">→</span></a>
     </div>
-    <div class="collage<?= count($photos) === 7 ? '' : ' even' ?>" data-lightbox>
-      <?php foreach ($photos as $i => $g): ?>
-        <figure class="g g<?= $i + 1 ?> reveal d<?= $i % 3 ?> group relative cursor-zoom-in overflow-hidden" data-cap="<?= esc($g['title'] ?: $g['category']) ?>" data-full="<?= esc(upload_url($g['image'])) ?>">
-          <img class="size-full object-cover saturate-[.85] transition duration-[1200ms] ease-silk group-hover:scale-[1.07] group-hover:saturate-[1.1]" src="<?= esc(upload_url($g['thumb'] ?: $g['image'])) ?>" alt="<?= esc($g['title'] ?: $g['category']) ?>" loading="lazy">
+  </div>
+  <div class="reel reveal mt-12" data-reel data-lightbox>
+    <?php if (count($cats) > 1): ?>
+      <div class="flex justify-center px-5">
+        <div class="reel-tabs" role="tablist" aria-label="Filter photos">
+          <button type="button" role="tab" aria-selected="true" data-cat="">All</button>
+          <?php foreach ($cats as $c => $n): ?><button type="button" role="tab" aria-selected="false" data-cat="<?= esc($c) ?>"><?= esc($c) ?></button><?php endforeach ?>
+        </div>
+      </div>
+    <?php endif ?>
+    <div class="reel-view mt-9" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Gallery photos. Use the left and right arrow keys to scroll.">
+      <div class="reel-track">
+        <div class="reel-row" data-row></div>
+        <div class="reel-row reel-row-2" data-row></div>
+      </div>
+      <button type="button" class="reel-btn left-[clamp(12px,3vw,44px)]" data-reel-go="-1" aria-label="Scroll photos left" tabindex="-1">&larr;</button>
+      <button type="button" class="reel-btn right-[clamp(12px,3vw,44px)]" data-reel-go="1" aria-label="Scroll photos right" tabindex="-1">&rarr;</button>
+    </div>
+    <div hidden data-reel-pool>
+      <?php foreach ($photos as $g): $cap = $g['title'] ?: $g['category']; ?>
+        <figure class="g reel-card group" data-cat="<?= esc($g['category']) ?>" data-cap="<?= esc($cap) ?>" data-full="<?= esc(upload_url($g['image'])) ?>">
+          <img src="<?= esc(upload_url($g['image'])) ?>" alt="<?= esc($cap) ?>" loading="lazy" decoding="async" draggable="false">
+          <span aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-night/85 via-night/5 to-transparent"></span>
+          <span aria-hidden="true" class="reel-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          <figcaption class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+            <span class="block text-[.56rem] tracking-[.24em] text-gold uppercase"><?= esc($g['category']) ?></span>
+            <span class="mt-1 block font-serif text-[.98rem] leading-tight text-cream sm:text-[1.12rem]"><?= esc($cap) ?></span>
+          </figcaption>
         </figure>
       <?php endforeach ?>
     </div>
@@ -287,6 +363,105 @@
     </div>
   </div>
 </section>
+
+<!-- ================= REVIEWS ================= -->
+<?php use App\Models\ReviewModel; $rvOpen = session('review_errors') || session('review_error'); ?>
+<section class="sec bg-cream text-ink" id="reviews">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="label reveal justify-center text-maroon before:bg-maroon">Kind words</div>
+      <h2 class="title reveal d1 [&_em]:text-maroon">Reviews &amp; <em>feedback</em></h2>
+      <?php if ($reviewStats['count']): ?>
+        <div class="reveal d2 mt-8 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+          <div class="flex items-center gap-3">
+            <span class="num-lining font-serif text-[2.6rem] leading-none font-medium text-maroon"><?= number_format($reviewStats['avg'], 1) ?></span>
+            <span class="text-left"><?= review_stars($reviewStats['avg'], 'text-[1.15rem]') ?><small class="mt-1 block text-[.78rem] text-ink/60">from <?= $reviewStats['count'] ?> review<?= $reviewStats['count'] === 1 ? '' : 's' ?></small></span>
+          </div>
+          <span class="hidden h-10 w-px bg-maroon/20 sm:block" aria-hidden="true"></span>
+          <div class="flex items-center gap-3">
+            <span class="flex" aria-hidden="true"><?php foreach (array_slice($reviews, 0, 3) as $k => $r): ?><span class="grid size-9 place-items-center rounded-full border-2 border-cream bg-maroon font-serif text-[1rem] text-cream <?= $k ? '-ml-2.5' : '' ?>" style="filter:hue-rotate(<?= $k * 18 ?>deg)"><?= esc(mb_strtoupper(mb_substr($r['name'], 0, 1))) ?></span><?php endforeach ?></span>
+            <span class="text-[.9rem] text-ink/70">Loved by our students &amp; families</span>
+          </div>
+        </div>
+      <?php endif ?>
+    </div>
+
+    <?php if (session('review_ok')): ?>
+      <div class="mx-auto mt-10 max-w-[560px] rounded-2xl border border-maroon/15 bg-paper px-6 py-5 text-center" role="status">
+        <p class="font-serif text-[1.35rem] text-maroon">Thank you for your review!</p>
+        <p class="mt-1 text-[.92rem] text-ink/70">It will appear here once Nandini has read it.</p>
+      </div>
+    <?php endif ?>
+
+    <?php if ($reviews): ?>
+      <div class="mt-12 gap-4 columns-1 sm:columns-2 lg:columns-3 sm:gap-5" data-reviews>
+        <?php foreach ($reviews as $r): $src = ReviewModel::SOURCES[$r['source']] ?? 'Website'; $date = $r['review_date'] ?: $r['created_at']; ?>
+          <?php if ($r['is_featured']): ?>
+            <figure class="rv reveal mb-4 break-inside-avoid rounded-[20px] bg-ink-2 p-7 text-cream shadow-[0_24px_50px_-30px_rgba(15,10,8,.8)] sm:mb-5 sm:p-8">
+              <span aria-hidden="true" class="block font-serif text-[3rem] leading-[.6] text-gold">&ldquo;</span>
+              <blockquote class="mt-4 font-serif text-[1.45rem] leading-[1.3] italic sm:text-[1.6rem]"><p class="rv-body"><?= esc($r['body']) ?></p></blockquote>
+              <button type="button" class="rv-more text-cream/70" hidden>Read more <span aria-hidden="true">&#8599;</span></button>
+              <figcaption class="mt-6 flex items-center justify-between gap-3 border-t border-cream/10 pt-5">
+                <span><b class="block font-medium"><?= esc($r['name']) ?></b><?php if ($r['relation']): ?><small class="text-cream/55"><?= esc($r['relation']) ?></small><?php endif ?></span>
+                <?= review_stars((float) $r['rating'], 'text-[.95rem]') ?>
+              </figcaption>
+            </figure>
+          <?php else: ?>
+            <figure class="rv reveal mb-4 break-inside-avoid rounded-[20px] border border-maroon/10 bg-paper p-6 shadow-[0_18px_40px_-30px_rgba(58,10,20,.45)] sm:mb-5">
+              <figcaption class="flex items-center gap-3">
+                <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-maroon/10 font-serif text-[1.25rem] text-maroon"><?= esc(mb_strtoupper(mb_substr($r['name'], 0, 1))) ?></span>
+                <span class="min-w-0"><b class="block truncate font-medium text-ink"><?= esc($r['name']) ?></b><?= review_stars((float) $r['rating'], 'text-[.9rem]') ?></span>
+              </figcaption>
+              <div class="mt-3.5 flex flex-wrap gap-2 text-[.72rem]">
+                <span class="rounded-full bg-maroon/[.07] px-3 py-1 text-maroon"><?= esc($src) ?></span>
+                <?php if ($r['relation']): ?><span class="rounded-full bg-ink/[.05] px-3 py-1 text-ink/65"><?= esc($r['relation']) ?></span><?php endif ?>
+              </div>
+              <blockquote class="mt-4 text-[1.02rem] leading-[1.65] text-ink/85"><p class="rv-body">&ldquo;<?= esc($r['body']) ?>&rdquo;</p></blockquote>
+              <button type="button" class="rv-more text-ink" hidden>Read more <span aria-hidden="true">&#8599;</span></button>
+              <p class="mt-4 text-[.76rem] text-ink/50"><?= $r['source'] === 'website' ? 'Review' : esc($src) . ' review' ?> · <?= date('j M Y', strtotime($date)) ?></p>
+            </figure>
+          <?php endif ?>
+        <?php endforeach ?>
+      </div>
+    <?php else: ?>
+      <p class="reveal d2 mx-auto mt-8 max-w-[46ch] text-center text-ink/65">No reviews yet. If you've danced with us, watched a show or brought your child to class, we'd love to hear from you.</p>
+    <?php endif ?>
+
+    <div class="reveal mt-12 text-center">
+      <button type="button" class="btn border-maroon text-maroon hover:bg-maroon hover:text-cream" data-review-open>Write a review</button>
+    </div>
+  </div>
+</section>
+
+<dialog id="rvmodal" class="m-auto w-[min(560px,calc(100%-24px))] bg-transparent p-0 text-cream backdrop:bg-night/80 backdrop:backdrop-blur-sm"<?= $rvOpen ? ' data-open' : '' ?> aria-labelledby="rvTitle">
+  <div class="form-card relative max-h-[calc(100dvh-24px)] overflow-y-auto">
+    <button type="button" class="absolute top-3 right-3 grid size-10 place-items-center text-[1.5rem] text-cream/60 hover:text-cream" data-review-close aria-label="Close">&times;</button>
+    <?php $errs = session('review_errors') ?? []; $err = static fn (string $f) => isset($errs[$f]) ? '<small class="ferr mt-1.5 block">' . esc($errs[$f]) . '</small>' : ''; ?>
+    <form method="post" action="<?= site_url('review') ?>" novalidate>
+      <?= csrf_field() ?>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <span class="text-[.62rem] uppercase tracking-[.32em] text-gold">Your feedback</span>
+      <h3 id="rvTitle" class="mt-2.5 font-serif text-[clamp(1.7rem,3vw,2.2rem)] leading-[1.1] font-normal">Write a <em class="text-gold-soft">review</em></h3>
+      <?php if (session('review_error')): ?><div class="form-alert mt-4"><?= esc(session('review_error')) ?></div><?php endif ?>
+      <fieldset class="mt-6">
+        <legend class="text-[.6rem] uppercase tracking-[.3em] text-gold">Your rating *</legend>
+        <div class="star-pick mt-2">
+          <?php for ($n = 5; $n >= 1; $n--): ?><input type="radio" name="rating" value="<?= $n ?>" id="rv<?= $n ?>"<?= old('rating') == $n ? ' checked' : '' ?>><label for="rv<?= $n ?>" title="<?= $n ?> star<?= $n > 1 ? 's' : '' ?>"><span class="sr-only"><?= $n ?> star<?= $n > 1 ? 's' : '' ?></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></label><?php endfor ?>
+        </div>
+        <?= $err('rating') ?>
+      </fieldset>
+      <div class="mt-6 grid gap-x-[22px] gap-y-[26px] sm:grid-cols-2">
+        <label class="fl"><input type="text" name="name" required maxlength="80" value="<?= esc(old('name')) ?>" autocomplete="name" placeholder=" "><span>Your name *</span><?= $err('name') ?></label>
+        <label class="fl"><select class="select-arrow" name="relation"><option value="">Choose…</option><?php foreach (ReviewModel::RELATIONS as $rel): ?><option<?= old('relation') === $rel ? ' selected' : '' ?>><?= esc($rel) ?></option><?php endforeach ?></select><span>You are</span><?= $err('relation') ?></label>
+        <label class="fl sm:col-span-2"><textarea name="body" required maxlength="1200" rows="4" placeholder=" "><?= esc(old('body')) ?></textarea><span>Your review *</span><?= $err('body') ?></label>
+        <label class="fl sm:col-span-2"><input type="email" name="email" maxlength="190" value="<?= esc(old('email')) ?>" autocomplete="email" placeholder=" "><span>Email (optional, never shown)</span><?= $err('email') ?></label>
+      </div>
+      <label class="mt-6 flex items-start gap-3 text-[.86rem] text-cream/75"><input type="checkbox" name="consent" value="1" class="mt-1 size-4 accent-gold"<?= old('consent') ? ' checked' : '' ?>><span>I'm happy for my first name and review to be shown on this website.<?= $err('consent') ?></span></label>
+      <button type="submit" class="btn mt-7 w-full justify-center">Send review</button>
+      <p class="mt-3 text-center text-[.76rem] text-cream/45">Reviews appear once they've been read by the school.</p>
+    </form>
+  </div>
+</dialog>
 
 <!-- ================= ENQUIRE ================= -->
 <section id="register" class="relative overflow-hidden px-5 py-[clamp(120px,16vw,220px)]">
