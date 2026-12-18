@@ -16,23 +16,24 @@ $blurbs = [
 <?= $this->section('content') ?>
 <?= view('site/_page_hero', [
     'eyebrow' => 'Class registration',
-    'heading' => 'Begin your <em>journey</em>',
+    'heading' => 'Begin your *journey*',
     'lead'    => 'Register for Bharatanatyam, Mohiniyattam, Semi-classical or Bollywood. Children, teens and adults are all welcome.',
     'crumbs'  => ['Register'],
-    'bg'      => frame_url('desktop', 340),
+    'k'       => 'page_register',
+    'bgDefault' => 'assets/img/founder/founder-03.jpg',
 ]) ?>
 
 <section class="sec tight bg-linear-to-b from-ink to-ink-2" id="form">
   <div class="wrap grid items-start gap-[clamp(36px,6vw,90px)] lg:grid-cols-[minmax(240px,340px)_1fr]">
     <aside class="lg:sticky lg:top-[120px]">
-      <div class="label">How it works</div>
+      <div class="label"><?= ct('page_register.steps_label', 'How it works') ?></div>
       <ol class="reg-steps mt-1.5 [&_b]:block [&_b]:font-serif [&_b]:text-[1.3rem] [&_b]:font-medium [&_span]:mt-1 [&_span]:block [&_span]:text-[.9rem] [&_span]:text-cream/65">
-        <li><b>Register</b><span>Fill in this form. It takes about two minutes.</span></li>
-        <li><b>We get in touch</b><span>We'll call or message you within a few days to talk about the right class and level.</span></li>
-        <li><b>Trial class</b><span>Come along to a trial class before you commit.</span></li>
+        <li><b><?= ct('page_register.step1', 'Register') ?></b><span><?= ct('page_register.step1_text', 'Fill in this form. It takes about two minutes.') ?></span></li>
+        <li><b><?= ct('page_register.step2', 'We get in touch') ?></b><span><?= ct('page_register.step2_text', "We'll call or message you within a few days to talk about the right class and level.") ?></span></li>
+        <li><b><?= ct('page_register.step3', 'Trial class') ?></b><span><?= ct('page_register.step3_text', 'Come along to a trial class before you commit.') ?></span></li>
       </ol>
       <div class="mt-4 border-t border-gold/20 pt-[26px]">
-        <p class="mb-4 text-[.92rem] text-cream/70">Questions first? Message us on WhatsApp.</p>
+        <p class="mb-4 text-[.92rem] text-cream/70"><?= ct('page_register.question', 'Questions first? Message us on WhatsApp.') ?></p>
         <a href="<?= esc(wa_link("Hi! I have a question about registering for classes.")) ?>" class="btn btn-wa" target="_blank" rel="noopener"><?= wa_icon() ?> WhatsApp us</a>
       </div>
     </aside>

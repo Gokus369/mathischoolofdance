@@ -2,10 +2,11 @@
 <?= $this->section('content') ?>
 <?= view('site/_page_hero', [
     'eyebrow' => 'Gallery',
-    'heading' => 'Moments <em>in motion</em>',
+    'heading' => 'Moments *in motion*',
     'lead'    => 'Performances, classes, workshops and the moments in between.',
     'crumbs'  => ['Gallery'],
-    'bg'      => frame_url('desktop', 150),
+    'k'       => 'page_gallery',
+    'bgDefault' => 'assets/img/founder/founder-09.jpg',
 ]) ?>
 <section class="sec tight">
   <div class="wrap">

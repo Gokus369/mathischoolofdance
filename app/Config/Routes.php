@@ -57,7 +57,13 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->post('reviews/(:num)/toggle', 'Reviews::toggle/$1');
     $routes->post('reviews/(:num)/delete', 'Reviews::delete/$1');
 
-    $routes->get('preview', 'Preview::index');
+    $routes->get('preview', 'Editor::legacy');
+    $routes->get('editor', 'Editor::index');
+    $routes->post('editor/save', 'Editor::save');
+    $routes->post('editor/upload', 'Editor::upload');
+    $routes->post('editor/reset-photo', 'Editor::resetPhoto');
+    $routes->post('editor/publish', 'Editor::publish');
+    $routes->post('editor/discard', 'Editor::discard');
 
     $routes->get('settings', 'Settings::index');
     $routes->post('settings', 'Settings::save');

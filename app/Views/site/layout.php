@@ -52,10 +52,6 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
 <meta name="twitter:title" content="<?= esc($title) ?>">
 <meta name="twitter:description" content="<?= esc($desc) ?>">
 <meta name="twitter:image" content="<?= esc($image) ?>">
-<?php if ($isHome): ?>
-<link rel="preload" as="image" href="<?= frame_url('desktop', 1) ?>" media="(orientation: landscape)">
-<link rel="preload" as="image" href="<?= frame_url('mobile', 1) ?>" media="(orientation: portrait)">
-<?php endif ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -67,14 +63,6 @@ $jsonld = array_merge([array_filter($org)], $meta['jsonld'] ?? []);
 </head>
 <body class="<?= $isHome ? 'is-home' : 'is-inner' ?>">
 
-<?php if ($isHome): ?>
-<div id="loader">
-  <img src="<?= base_url('assets/img/brand/logo-gold.png') ?>" alt="Mathi" width="605" height="801" class="h-auto w-[clamp(92px,12vw,128px)]">
-  <div class="relative h-px w-[min(260px,60vw)] overflow-hidden bg-gold/20"><i id="loadBar"></i></div>
-  <div class="text-[.72rem] tracking-[.4em] text-cream/50" id="loadPct">PREPARING THE STAGE · 0%</div>
-</div>
-<?php endif ?>
-
 <?php
 $logo  = base_url('assets/img/brand/logo-gold.png');
 $brand = static fn (string $h = 'h-[50px]') => '<img src="' . $logo . '" alt="" width="605" height="801" class="' . $h . ' w-auto shrink-0"><span class="flex flex-col leading-none"><b class="font-serif text-[1.65rem] font-medium tracking-[.12em] text-gold-soft">Mathi</b><small class="mt-[5px] text-[.6rem] uppercase tracking-[.45em] text-cream/60">School of Dance</small></span>';
@@ -84,12 +72,12 @@ $navLink = static fn (bool $cur) => 'nav-link' . ($cur ? ' cur' : '');
   <a href="<?= site_url('/') ?>" class="flex items-center gap-3" aria-label="<?= esc($school) ?> home"><?= $brand() ?></a>
   <button class="burger relative z-[2] hidden h-5 w-[30px] cursor-pointer max-md:block" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links flex items-center gap-[clamp(18px,2.6vw,38px)]">
-    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#about">About</a></li>
-    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#courses">Classes</a></li>
-    <li><a class="<?= $navLink(url_is('programs*')) ?>" href="<?= site_url('programs') ?>">Programs</a></li>
-    <li><a class="<?= $navLink(url_is('gallery*')) ?>" href="<?= site_url('gallery') ?>">Gallery</a></li>
-    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#contact">Contact</a></li>
-    <li><a href="<?= site_url('register') ?>" class="btn px-[22px] py-2.5">Join a Class</a></li>
+    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#about"><?= ct('menu.about', 'About') ?></a></li>
+    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#courses"><?= ct('menu.classes', 'Classes') ?></a></li>
+    <li><a class="<?= $navLink(url_is('programs*')) ?>" href="<?= site_url('programs') ?>"><?= ct('menu.programs', 'Programs') ?></a></li>
+    <li><a class="<?= $navLink(url_is('gallery*')) ?>" href="<?= site_url('gallery') ?>"><?= ct('menu.gallery', 'Gallery') ?></a></li>
+    <li><a class="<?= $navLink(false) ?>" href="<?= $h ?>#contact"><?= ct('menu.contact', 'Contact') ?></a></li>
+    <li><a href="<?= site_url('register') ?>" class="btn px-[22px] py-2.5"><?= ct('menu.join', 'Join a Class') ?></a></li>
   </ul>
 </nav>
 
@@ -107,12 +95,12 @@ $round = 'grid size-10 place-items-center rounded-full bg-cream/[.06] text-cream
       <a href="<?= site_url('/') ?>" class="flex items-center gap-3 self-start lg:self-auto" aria-label="<?= esc($school) ?> home"><?= $brand('h-[52px]') ?></a>
       <nav aria-label="Footer">
         <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[.95rem] text-cream/65 [&_a]:transition-colors [&_a:hover]:text-cream">
-          <li><a href="<?= $h ?>#about">About</a></li>
-          <li><a href="<?= $h ?>#courses">Classes</a></li>
-          <li><a href="<?= site_url('programs') ?>">Programs</a></li>
-          <li><a href="<?= site_url('gallery') ?>">Gallery</a></li>
-          <li><a href="<?= $h ?>#reviews">Reviews</a></li>
-          <li><a href="<?= site_url('register') ?>">Join a class</a></li>
+          <li><a href="<?= $h ?>#about"><?= ct('footer.about', 'About') ?></a></li>
+          <li><a href="<?= $h ?>#courses"><?= ct('footer.classes', 'Classes') ?></a></li>
+          <li><a href="<?= site_url('programs') ?>"><?= ct('footer.programs', 'Programs') ?></a></li>
+          <li><a href="<?= site_url('gallery') ?>"><?= ct('footer.gallery', 'Gallery') ?></a></li>
+          <li><a href="<?= $h ?>#reviews"><?= ct('footer.reviews', 'Reviews') ?></a></li>
+          <li><a href="<?= site_url('register') ?>"><?= ct('footer.join', 'Join a class') ?></a></li>
         </ul>
       </nav>
       <div class="flex gap-2.5">
@@ -123,7 +111,7 @@ $round = 'grid size-10 place-items-center rounded-full bg-cream/[.06] text-cream
       </div>
     </div>
     <div class="mt-9 flex flex-col gap-3 border-t border-cream/[.08] pt-6 text-[.8rem] text-cream/40 lg:flex-row lg:justify-between">
-      <span>© <?= date('Y') ?> <?= esc($school) ?>. All rights reserved.</span>
+      <span>© <?= date('Y') ?> <?= esc($school) ?>. <?= ct('footer.rights', 'All rights reserved.') ?></span>
       <span class="flex flex-wrap gap-x-4 gap-y-1 [&_a]:transition-colors [&_a:hover]:text-cream/80">
         <?php if (setting('location')): ?><span><?= esc(setting('location')) ?></span><?php endif ?>
         <?php if (setting('phone_display')): ?><a href="<?= esc(wa_link()) ?>" target="_blank" rel="noopener"><?= esc(setting('phone_display')) ?></a><?php endif ?>
@@ -143,5 +131,9 @@ $round = 'grid size-10 place-items-center rounded-full bg-cream/[.06] text-cream
 </div>
 
 <script src="<?= base_url('assets/js/site.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/site.js') ?>" defer></script>
+<?php if (cms_editing()): ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/cms-edit.css') ?>?v=<?= @filemtime(FCPATH . 'assets/css/cms-edit.css') ?>">
+<script src="<?= base_url('assets/js/cms-edit.js') ?>?v=<?= @filemtime(FCPATH . 'assets/js/cms-edit.js') ?>" defer></script>
+<?php endif ?>
 </body>
 </html>

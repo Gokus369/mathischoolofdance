@@ -3,7 +3,7 @@
 <?php $up = is_upcoming($p); $ts = strtotime($p['start_date']); ?>
 <article>
   <header class="relative overflow-hidden border-b border-gold/20 px-[clamp(20px,6vw,90px)] pt-[clamp(150px,18vw,220px)] pb-[clamp(60px,8vw,100px)]">
-    <div class="ph-bg" style="background-image:url('<?= esc($p['poster'] ? upload_url($p['poster']) : frame_url('desktop', 200)) ?>')"></div>
+    <div class="ph-bg" style="background-image:url('<?= esc($p['poster'] ? upload_url($p['poster']) : base_url('assets/img/founder/founder-08.jpg')) ?>')"></div>
     <div class="wrap relative grid items-end gap-[clamp(30px,6vw,80px)] md:grid-cols-[1fr_minmax(220px,340px)]">
       <div>
         <nav class="mb-[30px] flex flex-wrap gap-2.5 text-[.7rem] uppercase tracking-[.18em] text-cream/50 [&_a:hover]:text-gold-soft" aria-label="Breadcrumb"><a href="<?= site_url('/') ?>">Home</a><span>/</span><a href="<?= site_url('programs' . ($up ? '' : '?show=previous')) ?>">Programs</a><span>/</span><span aria-current="page"><?= esc($p['title']) ?></span></nav>

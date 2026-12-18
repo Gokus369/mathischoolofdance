@@ -27,27 +27,105 @@ if (! function_exists('wa_link')) {
     }
 }
 
-if (! function_exists('frame_url')) {
-    /**
-     * A still from the scroll animation. $n is a position on a 360-frame timeline, scaled to however
-     * many frames the set really has, so swapping in a shorter or longer video never breaks a picture.
-     * The file date is added so browsers fetch new frames instead of reusing old copies.
-     */
-    function frame_url(string $set, int $n): string
+/* ---------------------------------------------------------------------------------------------
+ * Editable website content (admin → Edit website).
+ *   ct('about.title', 'Rooted in *tradition*')   text; *x* shows in italics, **x** in bold, new lines as line breaks
+ *   ci('about.photo', 'assets/img/…')             a photo URL;  ci_attr('about.photo') marks it as editable
+ * Visitors see published values. A signed-in admin opening a page with ?cms=edit (the editor's preview)
+ * sees saved drafts, and every editable piece is marked so it can be clicked and changed.
+ * ------------------------------------------------------------------------------------------- */
+if (! function_exists('cms_editing')) {
+    function cms_editing(): bool
     {
-        static $count = [];
-        $dir = FCPATH . 'frames/' . $set;
-        $count[$set] ??= count(glob($dir . '/frame_*.jpg') ?: []);
-        $total = $count[$set] ?: 360;
-        $i     = max(1, min($total, (int) round($n * $total / 360)));
-        $file  = sprintf('frames/%s/frame_%04d.jpg', $set, $i);
+        static $on;
+        if ($on === null) {
+            $req = service('request');
+            $on  = $req instanceof \CodeIgniter\HTTP\IncomingRequest && $req->getGet('cms') === 'edit' && (bool) session('admin_id');
+        }
 
-        return base_url($file) . '?v=' . frames_version();
+        return $on;
+    }
+}
+
+if (! function_exists('cms_raw')) {
+    /** The stored text for a key (draft first while editing), or the template default. */
+    function cms_raw(string $key, string $default): string
+    {
+        static $map;
+        $map ??= model(\App\Models\SiteContentModel::class)->map();
+        $row = $map[$key] ?? null;
+        if ($row === null) {
+            return $default;
+        }
+        if (cms_editing() && $row['draft'] !== null) {
+            return $row['draft'];
+        }
+
+        return $row['value'] ?? $default;
+    }
+}
+
+if (! function_exists('cms_format')) {
+    /** Escape, then allow *italic*, **bold** and line breaks. */
+    function cms_format(string $text): string
+    {
+        $h = esc($text);
+        $h = preg_replace('/\*\*(.+?)\*\*/su', '<strong>$1</strong>', $h);
+        $h = preg_replace('/\*(.+?)\*/su', '<em>$1</em>', $h);
+
+        return nl2br($h, false);
+    }
+}
+
+if (! function_exists('ct')) {
+    /** Editable text, ready to print. */
+    function ct(string $key, string $default): string
+    {
+        $html = cms_format(cms_raw($key, $default));
+        if (! cms_editing()) {
+            return $html;
+        }
+
+        return '<span data-cms="' . esc($key, 'attr') . '" data-cms-default="' . esc($default, 'attr') . '">' . $html . '</span>';
+    }
+}
+
+if (! function_exists('ct_plain')) {
+    /** Editable text for attributes and other places that take plain text (alt text, WhatsApp messages). */
+    function ct_plain(string $key, string $default): string
+    {
+        return cms_raw($key, $default);
+    }
+}
+
+if (! function_exists('ci')) {
+    /** URL of an editable photo. Stored values are paths inside public/ (or full URLs). */
+    function ci(string $key, string $default): string
+    {
+        $path = cms_raw($key, $default);
+        if (preg_match('#^https?://#i', $path)) {
+            return $path;
+        }
+        $v = @filemtime(FCPATH . ltrim($path, '/'));
+
+        return base_url(ltrim($path, '/')) . ($v ? '?v=' . $v : '');
+    }
+}
+
+if (! function_exists('ci_attr')) {
+    /** Marks an <img> (or, with $bg, a background-image element) as an editable photo in the editor. */
+    function ci_attr(string $key, string $default, bool $bg = false): string
+    {
+        if (! cms_editing()) {
+            return '';
+        }
+
+        return ' data-cms-' . ($bg ? 'bg' : 'img') . '="' . esc($key, 'attr') . '" data-cms-default="' . esc(base_url($default), 'attr') . '"';
     }
 }
 
 if (! function_exists('frames_version')) {
-    /** One version number for every animation frame: the date of the first desktop frame. */
+    /** Version number for the opening picture: the date of the desktop file. */
     function frames_version(): int
     {
         static $v;

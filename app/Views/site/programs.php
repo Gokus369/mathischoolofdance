@@ -2,10 +2,11 @@
 <?= $this->section('content') ?>
 <?= view('site/_page_hero', [
     'eyebrow' => 'Programs & Events',
-    'heading' => 'On stage <em>with Mathi</em>',
+    'heading' => 'On stage *with Mathi*',
     'lead'    => 'Performances, workshops, productions and festival programmes, past and to come.',
     'crumbs'  => ['Programs'],
-    'bg'      => frame_url('desktop', 270),
+    'k'       => 'page_programs',
+    'bgDefault' => 'assets/img/founder/founder-04.jpg',
 ]) ?>
 
 <section class="sec tight">

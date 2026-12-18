@@ -15,7 +15,7 @@ class SettingModel extends Model
     /** Defaults used until the admin saves their own values. */
     public const DEFAULTS = [
         'school_name'      => 'Mathi School of Dance',
-        'tagline'          => 'The art of Bharatanatyam',
+        'tagline'          => 'Art space by Nandini',
         'alt_name'         => "Nandini's Art Space",
         'location'         => 'United Kingdom',
         'address'          => '',

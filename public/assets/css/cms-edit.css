@@ -1,0 +1,17 @@
+/* In-page editing marks (only loaded inside Admin → Edit website) */
+.cms-t { outline: 1px dashed rgba(201, 164, 92, 0); outline-offset: 3px; border-radius: 2px; cursor: text; transition: outline-color .2s, background .2s }
+.cms-t:hover { outline-color: rgba(201, 164, 92, .8) }
+.cms-t:focus { outline: 2px solid #C9A45C; background: rgba(201, 164, 92, .12) }
+.cms-p { cursor: pointer }
+.cms-badge { position: absolute; z-index: 30; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px;
+  border: 0; border-radius: 99px; background: rgba(15, 10, 8, .85); color: #F7F1E6; font: 500 17px/1 Jost, system-ui, sans-serif; letter-spacing: .04em;
+  cursor: pointer; opacity: .85; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); transition: opacity .2s, background .2s }
+.cms-badge::before { content: ""; width: 17px; height: 17px; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-5-5-9 8'/%3E%3C/svg%3E") center/contain no-repeat }
+.cms-badge:hover { opacity: 1; background: #C9A45C; color: #0F0A08 }
+.cms-flash { animation: cmsFlash 1.4s ease }
+@keyframes cmsFlash { 0%, 60% { box-shadow: 0 0 0 4px #C9A45C } 100% { box-shadow: 0 0 0 4px transparent } }
+/* everything shows at once while editing (no waiting for scroll reveals) */
+.reveal { opacity: 1 !important; transform: none !important; filter: none !important }
+/* photo buttons on full-width pictures sit below the fixed menu */
+.hero-still > .cms-badge, header > .cms-badge, #register > .cms-badge { top: 96px; left: clamp(16px, 4vw, 56px) }

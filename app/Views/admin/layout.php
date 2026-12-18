@@ -1,13 +1,14 @@
 <?php
 $nav = [
     ['admin', 'Dashboard', 'home', 'admin'],
+    ['admin/editor', 'Edit website', 'eye', 'admin/editor*'],
     ['admin/programs', 'Programs', 'calendar', 'admin/programs*'],
     ['admin/gallery', 'Gallery', 'image', 'admin/gallery*'],
     ['admin/registrations', 'Registrations', 'clipboard', 'admin/registrations*'],
     ['admin/enquiries', 'Enquiries', 'mail', 'admin/enquiries*'],
     ['admin/reviews', 'Reviews', 'star', 'admin/reviews*'],
     ['admin/settings', 'Site settings', 'settings', 'admin/settings*'],
-    ['admin/preview', 'Live preview', 'eye', 'admin/preview*'],
+
 ];
 $flash = session('flash');
 ?><!DOCTYPE html>
@@ -25,13 +26,13 @@ $flash = session('flash');
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/admin.css') ?>">
 </head>
-<body<?= ($flash[0] ?? '') === 'ok' ? ' data-saved' : '' ?><?= url_is('admin/preview*') ? ' class="is-preview"' : '' ?>>
+<body<?= ($flash[0] ?? '') === 'ok' ? ' data-saved' : '' ?><?= url_is('admin/editor*') ? ' class="is-preview is-editor"' : '' ?>>
 <div class="shell">
   <aside class="side" id="side">
     <a href="<?= site_url('admin') ?>" class="side-brand"><b>Mathi</b><small>Studio admin</small></a>
     <nav class="side-nav">
       <?php foreach ($nav as [$url, $label, $icon, $match]): ?>
-        <a href="<?= site_url($url) ?>" class="<?= url_is($match) ? 'on' : '' ?>"><?= admin_icon($icon) ?><span><?= $label ?></span><?php if ($icon === 'mail' && ($unread ?? 0) > 0): ?><em class="pill"><?= (int) $unread ?></em><?php endif ?><?php if ($icon === 'clipboard' && ($newRegs ?? 0) > 0): ?><em class="pill"><?= (int) $newRegs ?></em><?php endif ?><?php if ($icon === 'star' && ($newReviews ?? 0) > 0): ?><em class="pill"><?= (int) $newReviews ?></em><?php endif ?></a>
+        <a href="<?= site_url($url) ?>" class="<?= url_is($match) ? 'on' : '' ?>"><?= admin_icon($icon) ?><span><?= $label ?></span><?php if ($icon === 'mail' && ($unread ?? 0) > 0): ?><em class="pill"><?= (int) $unread ?></em><?php endif ?><?php if ($icon === 'clipboard' && ($newRegs ?? 0) > 0): ?><em class="pill"><?= (int) $newRegs ?></em><?php endif ?><?php if ($icon === 'star' && ($newReviews ?? 0) > 0): ?><em class="pill"><?= (int) $newReviews ?></em><?php endif ?><?php if ($icon === 'eye'): ?><em class="pill" title="Unpublished changes"<?= ($cmsPending ?? 0) > 0 ? '' : ' hidden' ?>><?= (int) ($cmsPending ?? 0) ?></em><?php endif ?></a>
       <?php endforeach ?>
     </nav>
     <div class="side-foot">

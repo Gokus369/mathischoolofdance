@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/admin.css') ?>">
 </head>
 <body class="login-page">
-  <div class="login-art" style="background-image:url('<?= frame_url('mobile', 300) ?>')">
+  <div class="login-art" style="background-image:url('<?= base_url('assets/img/founder/founder-05.jpg') ?>')">
     <div class="login-quote">
       <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h44M76 12h44"/><path d="M60 2l10 10-10 10-10-10z"/><circle cx="60" cy="12" r="3" fill="currentColor"/></svg>
       <p>Bhava · Raga · Tala</p>

@@ -1,7 +1,7 @@
 <?php
 /** @var array $p */
-$fallback = [130, 200, 270, 60, 150, 340, 95, 230][$p['id'] % 8];
-$img      = $p['poster'] ? upload_url($p['poster']) : frame_url('desktop', $fallback);
+$fallback = ['founder-02', 'founder-04', 'founder-05', 'founder-06', 'founder-07', 'founder-08', 'founder-09', 'founder-03'][$p['id'] % 8];
+$img      = $p['poster'] ? upload_url($p['poster']) : base_url("assets/img/founder/$fallback.jpg");
 $up       = is_upcoming($p);
 $ts       = strtotime($p['start_date']);
 ?>
