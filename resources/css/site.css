@@ -144,6 +144,17 @@
     .hero-btns .btn { padding: 12px 18px; font-size: .66rem }
   }
   @media (max-height: 620px) { .hero-cue { display: none } }
+  /* Wide screens (the desktop crop): title on the left, the dancer to the right of it. Tall screens keep it centred. */
+  @media (min-aspect-ratio: 20/21) {
+    .hero-still picture img { object-position: 30% 60% }
+    .hero-still .vignette { background: linear-gradient(to right, rgba(15, 10, 8, .8) 0%, rgba(15, 10, 8, .45) 38%, transparent 62%),
+      linear-gradient(to bottom, rgba(15, 10, 8, .55) 0%, transparent 22%, transparent 70%, var(--color-ink) 100%) }
+    .hero-title { right: auto; width: min(50%, 640px); align-items: flex-start; text-align: left; padding: 70px 0 0 clamp(24px, 6vw, 110px) }
+    .hero-title .eyebrow { justify-content: flex-start }
+    .hero-title .eyebrow::after { display: none }
+    .hero-title .hero-logo img { height: clamp(140px, 30vh, 300px) }
+    .hero-btns { justify-content: flex-start }
+  }
 
   /* ---------- Home page ornaments ---------- */
   .marquee-item { @apply flex items-center gap-14 whitespace-nowrap font-serif text-[clamp(1.6rem,3vw,2.6rem)] italic text-gold-soft }
