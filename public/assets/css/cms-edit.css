@@ -15,3 +15,7 @@
 .reveal { opacity: 1 !important; transform: none !important; filter: none !important }
 /* photo buttons on full-width pictures sit below the fixed menu */
 .hero-still > .cms-badge, header > .cms-badge, #register > .cms-badge { top: 96px; left: clamp(16px, 4vw, 56px) }
+/* "Click to edit" label and a clearer hover */
+.cms-tip { position: fixed; z-index: 2147483000; pointer-events: none; padding: 5px 10px; border-radius: 6px; background: #C9A45C; color: #0F0A08;
+  font: 600 13px/1 Jost, system-ui, sans-serif; letter-spacing: .03em; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); white-space: nowrap }
+.cms-t:hover { outline: 2px dashed rgba(201, 164, 92, .9); background: rgba(201, 164, 92, .08) }

@@ -86,7 +86,8 @@
 
   /* ---- editing must not open links, dialogs or send forms ---- */
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-cms], .cms-badge');
+    if (e.target.closest('.cms-badge, .cms-p')) { e.preventDefault(); return; }   // let the photo button's own handler run
+    const t = e.target.closest('[data-cms]');
     if (t) { e.preventDefault(); e.stopPropagation(); return; }
     const a = e.target.closest('a[href]');
     if (!a) return;
@@ -115,13 +116,48 @@
       const el = byKey(d.key)[0];
       if (!el) return;
       const dlg = el.closest('dialog');
+      document.querySelectorAll('dialog[open]').forEach(x => { if (x !== dlg) x.close(); });   // a class pop-up opens only when its words are being edited
       if (dlg && !dlg.open) dlg.showModal();
       const target = el.tagName === 'SOURCE' ? el.closest('picture') : el;
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!target.closest('nav')) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       target.classList.add('cms-flash'); setTimeout(() => target.classList.remove('cms-flash'), 1400);
-      if (el.dataset.cms) setTimeout(() => el.focus({ preventScroll: true }), 350);
+      if (el.dataset.cms && !d.noFocus) setTimeout(() => el.focus({ preventScroll: true }), 350);
     }
   });
+
+  /* ---- a small "Click to edit" label follows the pointer over editable words ---- */
+  const tip = document.createElement('div');
+  tip.className = 'cms-tip'; tip.textContent = '✎ Click to edit'; tip.hidden = true;
+  document.body.append(tip);
+  texts.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (el === document.activeElement) return;
+      const r = el.getBoundingClientRect();
+      tip.style.left = Math.max(6, r.left) + 'px';
+      tip.style.top = Math.max(6, r.top - 30) + 'px';
+      tip.hidden = false;
+    });
+    el.addEventListener('mouseleave', () => { tip.hidden = true; });
+    el.addEventListener('focus', () => { tip.hidden = true; });
+  });
+  addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+
+  /* ---- tell the editor which part of the page is on screen, so it can point to that section ---- */
+  let hereRaf = 0, lastHere = '';
+  function reportHere() {
+    hereRaf = 0;
+    const line = innerHeight * 0.4;
+    let best = null, bestD = Infinity;
+    texts.forEach(el => {
+      if (el.closest('nav') || el.closest('dialog:not([open])') || el.closest('[hidden]')) return;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+      const dd = Math.abs(r.top - line);
+      if (dd < bestD) { bestD = dd; best = el; }
+    });
+    if (best && best.dataset.cms !== lastHere) { lastHere = best.dataset.cms; send({ type: 'here', key: lastHere }); }
+  }
+  addEventListener('scroll', () => { if (!hereRaf) hereRaf = requestAnimationFrame(reportHere); }, { passive: true });
 
   /* ---- tell the editor what can be edited on this page, in reading order ---- */
   const seen = new Set(), fields = [];
@@ -135,5 +171,6 @@
       fields.push({ key, type: 'photo', value: url || '', def: el.dataset.cmsDefault || '', place: place(el) });
     }
   });
+  setTimeout(reportHere, 300);
   send({ type: 'fields', path: location.pathname + location.search.replace(/([?&])cms=edit&?/, '$1').replace(/[?&]$/, ''), title: document.title, fields });
 })();

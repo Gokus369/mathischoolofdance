@@ -14,37 +14,46 @@
      data-pending="<?= (int) $pending ?>">
 
   <div class="ed-bar">
-    <label class="pv-page">
-      <span class="sr-only">Page</span>
+    <label class="ed-pagepick pv-page">
+      <span>Page</span>
       <select id="edPage">
         <?php foreach ($pages as $path => $label): ?>
           <option value="<?= esc($path) ?>"<?= $path === $start ? ' selected' : '' ?>><?= esc($label) ?></option>
         <?php endforeach ?>
       </select>
     </label>
-    <div class="pv-devices" role="group" aria-label="Screen size">
-      <button type="button" data-w="1440" class="on" title="Computer"><?= admin_icon('monitor') ?><span>Desktop</span></button>
-      <button type="button" data-w="820" title="Tablet"><?= admin_icon('tablet') ?><span>Tablet</span></button>
-      <button type="button" data-w="390" title="Phone"><?= admin_icon('phone') ?><span>Phone</span></button>
+    <div class="pv-devices" role="group" aria-label="Preview size">
+      <button type="button" data-w="1440" class="on" title="See it as on a computer"><?= admin_icon('monitor') ?><span>Computer</span></button>
+      <button type="button" data-w="820" title="See it as on a tablet"><?= admin_icon('tablet') ?><span>Tablet</span></button>
+      <button type="button" data-w="390" title="See it as on a phone"><?= admin_icon('phone') ?><span>Phone</span></button>
     </div>
     <span class="ed-status" id="edStatus" aria-live="polite"></span>
     <div class="ed-actions">
-      <button type="button" class="btn ghost sm" id="edDiscard" title="Throw away changes that are not published yet">Discard</button>
-      <button type="button" class="btn ghost sm" id="edSave" title="Save as a draft (Ctrl+S). Visitors don't see drafts.">Save draft</button>
-      <button type="button" class="btn primary sm" id="edPublish" title="Make your changes live on the website">Publish</button>
+      <button type="button" class="ed-link" id="edDiscard" title="Throw away changes that are not published yet">Undo all changes</button>
+      <button type="button" class="btn ghost sm" id="edSave" title="Your changes save by themselves. Visitors don't see them until you publish.">Save</button>
+      <button type="button" class="btn primary" id="edPublish" title="Put your changes on the website for everyone">Publish<em id="edCount" hidden></em></button>
     </div>
   </div>
 
   <div class="ed-tabs" role="tablist" aria-label="Editor view">
-    <button type="button" role="tab" data-show="panel" aria-selected="true">Edit</button>
-    <button type="button" role="tab" data-show="preview" aria-selected="false">Preview</button>
+    <button type="button" role="tab" data-show="panel" aria-selected="true">✎ Edit</button>
+    <button type="button" role="tab" data-show="preview" aria-selected="false">👁 Preview</button>
   </div>
 
   <div class="ed-body">
     <aside class="ed-panel" aria-label="Text and photos on this page">
-      <div class="ed-find"><input type="search" id="edFind" placeholder="Find text on this page…" aria-label="Find text on this page"></div>
+      <div class="ed-tip" id="edTip" hidden>
+        <b>How to edit your website</b>
+        <ol>
+          <li><span>1</span>Click any words in the preview and type. Or pick a section below.</li>
+          <li><span>2</span>To change a picture, click <i>Change photo</i> on it.</li>
+          <li><span>3</span>Happy with it? Press <b>Publish</b>. Until then, visitors don't see your changes.</li>
+        </ol>
+        <button type="button" class="btn ghost sm" id="edTipOk">Got it</button>
+      </div>
+      <div class="ed-find"><input type="search" id="edFind" placeholder="🔍  Search for words on this page" aria-label="Search for words on this page"></div>
       <div class="ed-list" id="edList"><p class="ed-empty">Loading the page…</p></div>
-      <p class="ed-help">Click any words in the preview and type, or edit them here. Write <b>*word*</b> for <em>italics</em> and <b>**word**</b> for <strong>bold</strong>. Press <b>Shift + Enter</b> in the preview for a new line.</p>
+      <p class="ed-help">Tip: put <b>*stars*</b> around words for <em>italics</em>, two <b>**stars**</b> for <strong>bold</strong>.</p>
     </aside>
     <div class="ed-stage" id="edStage">
       <div class="ed-device" id="edDevice">
